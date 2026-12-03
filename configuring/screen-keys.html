@@ -116,7 +116,7 @@
 <td><strong>disp1</strong></td>
 <td>128 × 32 monochrome, 21 columns × 4 rows of text</td>
 <td>none</td>
-<td>no, but <a href="#messages-on-legend-codes">messages</a></td>
+<td>no, but <a href="#scenes-switching-the-panel-from-the-robot">messages</a></td>
 </tr>
 <tr>
 <td><strong>disp2</strong></td>
@@ -134,7 +134,7 @@
 </table>
 <p><code>disp1</code> shows readouts: match time, a mechanism state, a message from the robot. <code>disp2</code> shows the same in colour, plus full-colour pictures: a mode, a target, a status image. <code>screenkey1</code> is one key whose cap is the screen.</p>
 <p>All three are ordinary tiles: they go anywhere on the chain and are addressed like any other.</p>
-<p><strong>Fitted upside down?</strong> Select a <code>disp1</code> or <code>disp2</code> on <strong>Configure</strong> and choose <strong>Upside down</strong> under <strong>Orientation</strong>, then <strong>Save</strong>. Everything on the screen turns half round. Text is redrawn at once; a picture on the screen has to be shown again. It needs tile firmware 0.4.1 or newer.</p>
+<p><strong>Fitted upside down?</strong> On <strong>Your board</strong>, choose <strong>Upside down</strong> on the tile&rsquo;s row, then save. Everything on the screen turns half round. Text is redrawn at once; a picture on the screen has to be shown again. It needs tile firmware 0.4.1 or newer.</p>
 <h2 id="showing-text-and-pictures">Showing text and pictures<a class="headerlink" href="#showing-text-and-pictures" title="Permanent link">#</a></h2>
 <p>A display tile shows <strong>text</strong> in a grid of characters, drawn in the tile&rsquo;s own font.</p>
 <p>There are two ways to show a <strong>picture</strong>:</p>
@@ -169,68 +169,41 @@
 </tr>
 </tbody>
 </table>
-<p>Stream a picture you show once. Store the pictures you use as legends.</p>
+<p>Stream a picture you show once, from the <a href="../driver-station/install.html">Python library</a>. Store the pictures you use as legends, from the config app.</p>
 <p>A <code>disp2</code> can also <strong>draw</strong>: lines, rectangles and text that a program on the Driver Station laptop moves as the robot does, such as a swerve drive or the robot on the field. See <a href="../driver-station/drawing.html">Drawing on a display</a>.</p>
 <p><code>screenkey1</code> and <code>disp2</code> each store up to 32 pictures. Each numbered place is a <strong>slot</strong>.</p>
 <h2 id="loading-a-picture-into-a-slot">Loading a picture into a slot<a class="headerlink" href="#loading-a-picture-into-a-slot" title="Permanent link">#</a></h2>
-<p>In the config app&rsquo;s <strong>Configure</strong> screen, select the tile (<code>screenkey1</code> or <code>disp2</code>) and find the <strong>Picture</strong> section of the inspector.</p>
+<p>In the config app, go to <strong>3 Extras → Pictures</strong>. Every <code>screenkey1</code> and <code>disp2</code> is listed with its slots, checked as the page opens: each slot is empty or shows its picture.</p>
 <ol>
-<li>Choose an image file. The app shows you what the tile will actually draw — re-sized and encoded for that panel — not the file you picked.</li>
-<li>Set <strong>send as</strong> to <em>a stored picture</em>.</li>
-<li>Choose the slot and, on a colour panel, the encoding. Full colour is <code>rgb565</code>; the one-bit form is smaller and faster to load.</li>
+<li>Click a slot, then <strong>Add a picture to slot <em>n</em></strong>.</li>
+<li>Choose <strong>From a file</strong>, or <strong>Make one from words</strong> for a legend that is just text.</li>
+<li>Choose <strong>Fit, with bars</strong> or <strong>Stretch to fill</strong>, and, on a colour panel, <strong>Full colour</strong> or <strong>Two colours</strong>. Two colours is smaller and faster to load. The app shows what the tile will actually draw, re-sized and encoded for that panel, not the file you picked.</li>
 <li>Press <strong>Store in slot <em>n</em></strong>.</li>
 </ol>
 <p>The slot is erased when the transfer starts and holds a picture again only once the whole transfer has arrived and its checksum matches. An interrupted store leaves the slot <strong>empty</strong>, never half-drawn. If it fails, the app says so; store it again.</p>
-<h2 id="checking-and-reusing-stored-pictures">Checking and reusing stored pictures<a class="headerlink" href="#checking-and-reusing-stored-pictures" title="Permanent link">#</a></h2>
-<p>The <strong>Slots</strong> section lists the slots, with <strong>Show</strong>, <strong>Load</strong> and <strong>Erase</strong> buttons.</p>
+<p>Pictures are kept on the tile as soon as they arrive, so they need no Save, and they stay through power cycles.</p>
+<h2 id="using-stored-pictures">Using stored pictures<a class="headerlink" href="#using-stored-pictures" title="Permanent link">#</a></h2>
+<p>Click a stored slot for what you can do with it:</p>
 <ul>
-<li><strong>Check slots</strong> asks the tile what each slot holds: empty, or a picture with its format and size. It takes well under a second. A picture stored from this page is shown by its file name.</li>
-<li><strong>Load</strong> reads a picture back from the tile into the <strong>Picture</strong> editor. From there you can change its colours or format, or store it in another slot, without the original file. Reading is slower than storing: about 8 seconds for a full-colour picture, 1 second for a two-colour one.</li>
+<li><strong>Show on the tile now</strong> puts it on the panel, to check it.</li>
+<li><strong>Replace</strong> stores a new picture in the same slot.</li>
+<li><strong>Edit a copy</strong> reads the picture back from the tile, to change its colours or format or store it in another slot, without the original file. Reading back is slower than storing: about 8 seconds for a full-colour picture, 1 second for a two-colour one.</li>
+<li><strong>Erase</strong> empties the slot.</li>
 </ul>
-<p>Pictures stay on the tile through power cycles. Slot read-back needs current tile firmware; an older tile answers <strong>Check slots</strong> with an error.</p>
-<h2 id="binding-legend-codes">Binding legend codes<a class="headerlink" href="#binding-legend-codes" title="Permanent link">#</a></h2>
-<p>A stored picture is switched by a number, and that number is what robot code sends. A code names an entry in a map, which says which tile and which slot, so the panel layout or the pictures can change without changing robot code. The <strong>Legend codes</strong> section of the same inspector binds them.</p>
-<p>There are fifteen codes, 1 to 15, shared by every display tile on the board. Each row picks a slot on the tile you have selected. One code can only point at one tile and slot, so a <code>screenkey1</code> and a <code>disp2</code> that change together need a code each.</p>
-<table>
-<thead>
-<tr>
-<th>Code</th>
-<th>Bound to</th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>slot 0 — intake.png</td>
-<td></td>
-</tr>
-<tr>
-<td>2</td>
-<td>slot 3 — climb.png</td>
-<td></td>
-</tr>
-<tr>
-<td>3</td>
-<td><em>unbound</em></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<p>A code with no binding does nothing, and so does a binding whose tile is unplugged or whose slot is empty. No error is shown.</p>
-<p><strong>Zero is never a legend.</strong> Zero stops a rumble and leaves every screen unchanged.</p>
-<p>Bindings are part of your saved configuration, so press <strong>Save</strong> when you are happy with them.</p>
-<h2 id="messages-on-legend-codes">Messages on legend codes<a class="headerlink" href="#messages-on-legend-codes" title="Permanent link">#</a></h2>
-<p>A code can also put a prewritten message on any display tile, including a <code>disp1</code>, which cannot store pictures. The message is kept by the main module, so it needs nothing loaded onto the tile.</p>
-<ol>
-<li>Select the display tile, and write the message in its <strong>Rows</strong>, with the colours and double height you want. <strong>Draw</strong> shows it on the panel.</li>
-<li>Under <strong>Messages</strong>, pick a code and press <strong>Save as code</strong>.</li>
-</ol>
-<p>When the robot sends that code, the panel is cleared and the message is written, so any row you left empty is blank. <strong>Load</strong> puts a saved message back in the rows to change, and <strong>Replace code</strong> saves the changes.</p>
-<p>One code can write a message to several tiles and show a picture on another, so a whole panel can change with one call. On any one tile a code shows either a picture or a message, not both.</p>
+<p>Checking and reading slots back needs current tile firmware.</p>
+<h2 id="scenes-switching-the-panel-from-the-robot">Scenes: switching the panel from the robot<a class="headerlink" href="#scenes-switching-the-panel-from-the-robot" title="Permanent link">#</a></h2>
+<p>The robot switches what the panel shows by sending a number, a <strong>legend code</strong>. In the config app each code is a <strong>scene</strong>: how the whole panel looks while the robot is doing one thing, such as intaking or climbing. Go to <strong>3 Extras → Scenes</strong> and press <strong>+ New scene</strong>.</p>
+<p>For each display tile, a scene shows:</p>
+<ul>
+<li><strong>Unchanged</strong> — the scene leaves that display as it is.</li>
+<li><strong>A picture</strong> — one of the tile&rsquo;s stored slots. One picture a scene.</li>
+<li><strong>Words</strong> — a message, written line by line, with a colour and double height per line on a colour panel. Lines left empty are blank when the scene shows. The message is kept by the main module, so it works on a <code>disp1</code>, which cannot store pictures.</li>
+</ul>
+<p>A scene can also colour any key on an RGB tile: click the key under <strong>Key colours in this scene</strong> and pick a colour, <strong>Usual</strong> to put it back on its colour in your setup, or <strong>Unchanged</strong> to leave it out of the scene. See <a href="../on-the-robot/legends.html#changing-a-keys-colour-the-same-way">Changing a key&rsquo;s colour the same way</a>.</p>
+<p>Give the scene a <strong>Name</strong>: it is for you, kept in this browser, and it names the constant in the robot code. <strong>Show it on the panel now</strong> shows the scene on the real panel, as the robot would; <strong>Back to normal</strong> ends it. <em>In the OpMode</em>, under the editor, has the lines to put in robot code.</p>
+<p>There are fifteen codes, 1 to 15, shared by every tile on the board, so up to fifteen scenes. <strong>Zero is never a scene</strong>: it stops a rumble and leaves every screen unchanged. A code that is not a scene does nothing, and so does a picture whose tile is unplugged or whose slot is empty. No error is shown.</p>
 <p>The main module can hold about 2 KB of messages alongside the rest of your setup: enough for a full four-row message on every code of a <code>disp1</code>. If a message will not fit, the config app says so and keeps your setup as it was.</p>
-<h2 id="seeing-every-code-at-once">Seeing every code at once<a class="headerlink" href="#seeing-every-code-at-once" title="Permanent link">#</a></h2>
-<p>The <strong>Legends</strong> tab lists all fifteen codes and what each one does: the picture it shows, the messages it writes, drawn as the panel shows them, and the key colours it sets. <strong>Edit</strong> opens the tile that holds that entry. The <em>In the OpMode</em> block at the bottom has the call for every code in use.</p>
+<p>Scenes are part of your saved configuration, so save when you are happy with them.</p>
 <h2 id="getting-them-there-from-a-terminal">Getting them there from a terminal<a class="headerlink" href="#getting-them-there-from-a-terminal" title="Permanent link">#</a></h2>
 <p>Everything above is also a command on the <a href="../reference/commands.html">serial channel</a>:</p>
 <div class="highlight"><pre><span></span><code>bbctl<span class="w"> </span>--rumble-list<span class="w">              </span><span class="c1"># what is bound now</span>
@@ -239,7 +212,7 @@ bbctl<span class="w"> </span>--rumble-bind<span class="w"> </span><span class="m
 
 <p>Loading a picture is <code>disp &lt;addr&gt; slot &lt;n&gt; begin/data/end</code>, which the <a href="../driver-station/install.html">Python library</a> wraps as <code>board.disp_store_image()</code>.</p>
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">#</a></h2>
-<p>Once the pictures are stored and the codes are bound, the robot can switch between them mid-match — see <a href="../on-the-robot/legends.html">Changing legends in a match</a>.</p>
+<p>Once the pictures are stored and the scenes are made, the robot can switch between them mid-match — see <a href="../on-the-robot/legends.html">Changing legends in a match</a>.</p>
     </article>
     <nav class="pager-row"><a class="pager prev" href="../configuring/encoders.html"><span class="pager-label">Previous</span><span class="pager-title">Rotary encoders</span></a><a class="pager next" href="../configuring/usb-modes.html"><span class="pager-label">Next</span><span class="pager-title">USB modes</span></a></nav>
     <footer class="page-footer">
@@ -256,13 +229,9 @@ bbctl<span class="w"> </span>--rumble-bind<span class="w"> </span><span class="m
 </li>
 <li><a href="#loading-a-picture-into-a-slot">Loading a picture into a slot</a>
 </li>
-<li><a href="#checking-and-reusing-stored-pictures">Checking and reusing stored pictures</a>
+<li><a href="#using-stored-pictures">Using stored pictures</a>
 </li>
-<li><a href="#binding-legend-codes">Binding legend codes</a>
-</li>
-<li><a href="#messages-on-legend-codes">Messages on legend codes</a>
-</li>
-<li><a href="#seeing-every-code-at-once">Seeing every code at once</a>
+<li><a href="#scenes-switching-the-panel-from-the-robot">Scenes: switching the panel from the robot</a>
 </li>
 <li><a href="#getting-them-there-from-a-terminal">Getting them there from a terminal</a>
 </li>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>First run · BBR Button Board</title>
-<meta name="description" content="First run Plug in, bind a key, check it registers. 1. Plug it in Connect the tiles into a chain and plug the main module into your laptop with a USB-C cable. The power LED comes on">
+<meta name="description" content="First run Plug in, choose what you are building, give a key a button, check it registers. 1. Plug it in Connect the tiles into a chain and plug the main module into your laptop wit">
 <link rel="canonical" href="https://buttonboard.buildingblockrobotics.com/getting-started/first-run.html">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -100,40 +100,41 @@
   <main id="content" class="content">
     <article class="prose">
       <h1 id="first-run">First run<a class="headerlink" href="#first-run" title="Permanent link">#</a></h1>
-<p>Plug in, bind a key, check it registers.</p>
+<p>Plug in, choose what you are building, give a key a button, check it registers.</p>
 <h2 id="1-plug-it-in">1. Plug it in<a class="headerlink" href="#1-plug-it-in" title="Permanent link">#</a></h2>
 <p>Connect the tiles into a chain and plug the main module into your laptop with a USB-C cable. The power LED comes on immediately.</p>
 <p>The laptop should find a new game controller by itself — no driver, no install. On Windows, <code>joy.cpl</code> (Start → Run → <code>joy.cpl</code>) shows it.</p>
 <h2 id="2-open-the-config-app">2. Open the config app<a class="headerlink" href="#2-open-the-config-app" title="Permanent link">#</a></h2>
-<p>Go to <strong><a href="https://configure.buttonboard.buildingblockrobotics.com">https://configure.buttonboard.buildingblockrobotics.com</a></strong> in <strong>Chrome or Edge</strong> and press <strong>Connect</strong>. The browser shows a list of serial ports; pick the Button Board.</p>
+<p>Go to <strong><a href="https://configure.buttonboard.buildingblockrobotics.com">https://configure.buttonboard.buildingblockrobotics.com</a></strong> in <strong>Chrome or Edge</strong> and press <strong>Connect the board</strong>. The browser shows a list of serial ports; pick the Button Board.</p>
 <div class="hint hint-warning">
 <p>Chrome or Edge only. Firefox and Safari do not support Web Serial, which the config app needs. The page tells you if your browser is not supported.</p>
 </div>
-<p>The <strong>Connect</strong> screen then shows what the board is: firmware version, serial number, how many tiles it can see, and which USB personality is active.</p>
+<p>If the app says the board or its tiles have newer firmware, update them first. See <a href="firmware.html">Updating the firmware</a>.</p>
 <h2 id="3-check-the-board-sees-your-tiles">3. Check the board sees your tiles<a class="headerlink" href="#3-check-the-board-sees-your-tiles" title="Permanent link">#</a></h2>
-<p>Switch to <strong>Diagnose</strong>. Every tile in the chain should be listed as <code>online</code>, with the tile kind and how many keys it has.</p>
-<p>If a tile is missing, work through <a href="../reference/troubleshooting.html">Troubleshooting</a>. Check first for a cable not clicked fully home.</p>
-<p>Press keys. Diagnose shows presses live, before any binding, so you can check each switch works.</p>
-<h2 id="4-bind-a-key">4. Bind a key<a class="headerlink" href="#4-bind-a-key" title="Permanent link">#</a></h2>
-<p>Go to <strong>Configure</strong>. The chain is down the left; pick a tile and it is drawn the way it physically is, keys in the right places.</p>
+<p>Open <strong>Your board</strong>, at the top right. Every tile in the chain should be listed as <strong>Online</strong>, with its kind and address.</p>
+<p>If a tile is missing, press <strong>Find tiles again</strong>, then work through <a href="../reference/troubleshooting.html">Troubleshooting</a>. Check first for a cable not clicked fully home.</p>
+<p><strong>Check your board</strong> shows every key on the panel. Press each one: it turns green the first time its press arrives, before any button is set, so you can check each switch works.</p>
+<h2 id="4-choose-a-setup-and-give-a-key-a-button">4. Choose a setup and give a key a button<a class="headerlink" href="#4-choose-a-setup-and-give-a-key-a-button" title="Permanent link">#</a></h2>
+<p>Back on <strong>1 Choose a setup</strong>, pick <strong>Robot gamepad</strong>, then <strong>FTC</strong> or <strong>FRC</strong>. The panel is drawn the way it is plugged together, keys in the right places.</p>
 <ol>
-<li>Click the key you want to bind.</li>
-<li>In the inspector, choose the <strong>logical button</strong> it should be — 1 to 32.</li>
-<li>Press the key. The board confirms it.</li>
+<li>Click the key you want, or press it on the board.</li>
+<li>On the right, pick the button it should be: a number from 1 to 32 for FRC, or a button on the pad for FTC.</li>
+<li>Press the key. It works straight away.</li>
 </ol>
-<p>Repeat for as many keys as you need. Unbound buttons never press.</p>
+<p>Repeat for as many keys as you need. <strong>Teach by pressing</strong> goes through every key without a button, one at a time. A key with no button never presses anything.</p>
 <h2 id="5-save">5. Save<a class="headerlink" href="#5-save" title="Permanent link">#</a></h2>
-<p>Press <strong>Save</strong>. Until you do, the configuration lives in RAM and is lost on the next power cycle. Saved configuration survives unplugging, reboots and firmware updates of the tiles.</p>
+<p>Go to <strong>4 Save</strong> and press <strong>Save to the board</strong>. Until you do, the configuration lives in RAM and is lost on the next power cycle. Saved configuration survives unplugging, reboots and firmware updates.</p>
+<p>If you chose FTC, the Save step asks you to unplug the board and plug it back in. The board only becomes an Xbox pad when it is plugged in.</p>
 <h2 id="6-point-the-driver-station-at-it">6. Point the Driver Station at it<a class="headerlink" href="#6-point-the-driver-station-at-it" title="Permanent link">#</a></h2>
 <p><strong>FRC:</strong> the board appears as a 32-button joystick. Assign it a port in the Driver Station the way you would any joystick.</p>
-<p><strong>FTC:</strong> switch the USB personality to <code>xinput</code> on the <strong>Connect</strong> screen, then unplug and plug back in. The personality only changes when the board is replugged. The Driver Hub then sees an Xbox-style gamepad, and Start+A / Start+B binds it as gamepad 1 or 2 as usual.</p>
-<p><strong>Not for a robot?</strong> The board can also be a keyboard with media keys, a MIDI controller or a sim joystick. See <a href="../configuring/usb-modes.html">USB modes</a>.</p>
+<p><strong>FTC:</strong> after the replug the Driver Hub sees an Xbox-style gamepad, and Start+A / Start+B binds it as gamepad 1 or 2 as usual.</p>
+<p><strong>Not for a robot?</strong> Choose <strong>Media pad</strong>, <strong>Sim rig</strong>, <strong>Joystick</strong> or <strong>MIDI controller</strong> instead. See <a href="../configuring/usb-modes.html">USB modes</a>.</p>
 <div class="hint hint-info">
 <p><strong>Nothing works and nothing shows up?</strong> Hold the <strong>CFG</strong> button on the main module while you plug the USB cable in. That forces a known-good configuration personality, whatever is stored.</p>
 </div>
 <h2 id="testing-without-a-robot">Testing without a robot<a class="headerlink" href="#testing-without-a-robot" title="Permanent link">#</a></h2>
-<p>The <strong>Diagnose</strong> screen can make the board report button presses that no one is touching — one button at a time walking 1 → 32, one button held, or all of them at once. Use it to check the Driver Station end works before any tile is bound.</p>
-<p>Test mode ends when you disconnect.</p>
+<p><strong>Check your board</strong> has <strong>The button test</strong>: it makes the board report button presses that no one is touching, walking 1 → 32 one at a time, all at once, or one button held. Use it to check the Driver Station end works before any key has a button.</p>
+<p>The test ends when you leave the page.</p>
     </article>
     <nav class="pager-row"><a class="pager prev" href="../getting-started/wiring.html"><span class="pager-label">Previous</span><span class="pager-title">Plugging it together</span></a><a class="pager next" href="../getting-started/firmware.html"><span class="pager-label">Next</span><span class="pager-title">Updating the firmware</span></a></nav>
     <footer class="page-footer">
@@ -150,7 +151,7 @@
 </li>
 <li><a href="#3-check-the-board-sees-your-tiles">3. Check the board sees your tiles</a>
 </li>
-<li><a href="#4-bind-a-key">4. Bind a key</a>
+<li><a href="#4-choose-a-setup-and-give-a-key-a-button">4. Choose a setup and give a key a button</a>
 </li>
 <li><a href="#5-save">5. Save</a>
 </li>

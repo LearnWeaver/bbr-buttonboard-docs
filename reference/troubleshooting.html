@@ -114,17 +114,17 @@
 <li>You must pick the port from the browser&rsquo;s dialog. The page cannot open one on its own.</li>
 </ul>
 <h2 id="a-tile-is-missing-from-the-chain">A tile is missing from the chain<a class="headerlink" href="#a-tile-is-missing-from-the-chain" title="Permanent link">#</a></h2>
-<p>First press <strong>Rescan tiles</strong> at the bottom of the config app. The main module resets every tile and finds them all again, and the list then shows what is on the bus now. It takes a moment, buttons read released while it runs, and display tiles go blank until something writes to them again. A tile still missing after that is really not answering.</p>
+<p>First press <strong>Find tiles again</strong> on <strong>Your board</strong>. The main module resets every tile and finds them all again, and the list then shows what is on the bus now. It takes a moment, buttons read released while it runs, and display tiles go blank until something writes to them again. A tile still missing after that is really not answering.</p>
 <p>Check these, most likely first:</p>
 <ol>
 <li><strong>A cable not fully clicked home.</strong></li>
 <li>A damaged cable. Swap it with a known-good one.</li>
 </ol>
-<p>Check <strong>Diagnose → Counters</strong>. A tile accumulating checksum errors or missed replies is a wiring problem. A tile that never appears at all is more likely a cable or a dead board.</p>
+<p>Check <strong>The cables</strong> on <strong>Check your board</strong>. A tile accumulating checksum errors or missed replies is a wiring problem, and the page names the cable to reseat. A tile that never appears at all is more likely a cable or a dead board.</p>
 <h2 id="a-key-does-nothing">A key does nothing<a class="headerlink" href="#a-key-does-nothing" title="Permanent link">#</a></h2>
 <ul>
-<li>Is it <strong>bound</strong>? An unbound key registers nowhere. Check <strong>Configure</strong>.</li>
-<li>Does the tile see it at all? <strong>Diagnose</strong> shows presses straight off the bus, before binding. If it shows there and not in the Driver Station, the problem is the binding or the Driver Station. If it does not show there, it is the switch.</li>
+<li>Does it have a <strong>button</strong>? A key without one registers nowhere. On the panel in the config app it shows <strong>?</strong>.</li>
+<li>Does the tile see it at all? <strong>Every key</strong> on <strong>Check your board</strong> shows presses straight off the bus, before any button is set. If it shows there and not in the Driver Station, the problem is the binding or the Driver Station. If it does not show there, it is the switch.</li>
 <li>Hot-swap sockets: pull the switch and look at the pins. A bent pin folds under the switch instead of entering the socket.</li>
 </ul>
 <h2 id="buttons-stick-on-or-fire-on-their-own">Buttons stick on, or fire on their own<a class="headerlink" href="#buttons-stick-on-or-fire-on-their-own" title="Permanent link">#</a></h2>
@@ -137,35 +137,37 @@
 <p>The main module&rsquo;s small RGB light flashes white each time the board sends a button press over USB, in every personality including <code>xinput</code>.</p>
 <ul>
 <li><strong>Flashes, but the Driver Station sees nothing:</strong> the board is fine. Check the personality and the Driver Station&rsquo;s own settings.</li>
-<li><strong>No flash:</strong> the key is not bound, the tile is lost, or the board is in bind mode. Check <strong>Configure</strong>.</li>
-<li><strong>Never flashes at all:</strong> it may be turned off. It is the <strong>Status light</strong> checkbox on the <strong>Connect</strong> screen.</li>
+<li><strong>No flash:</strong> the key has no button, the tile is lost, or the board is in bind mode.</li>
+<li><strong>Never flashes at all:</strong> it may be turned off. It is <strong>Flash the main module&rsquo;s light on every press</strong> on <strong>Your board</strong>.</li>
 </ul>
 <h2 id="is-a-tile-running">Is a tile running?<a class="headerlink" href="#is-a-tile-running" title="Permanent link">#</a></h2>
 <p>Every tile has a small green light that blinks once a second while its firmware runs. A tile that is powered but not blinking is not running.</p>
 <ul>
-<li><strong>To keep a tile&rsquo;s green light dark</strong> (in a case with a window, say): select the tile on <strong>Configure</strong> and untick <strong>Blink the tile&rsquo;s green status light</strong>, then <strong>Save</strong>. It needs tile firmware 0.3.1 or newer; an older tile ignores the setting and keeps blinking.</li>
+<li><strong>To keep a tile&rsquo;s green light dark</strong> (in a case with a window, say): turn off <strong>Green light blinks</strong> on the tile&rsquo;s row on <strong>Your board</strong>, then save. It needs tile firmware 0.3.1 or newer; an older tile ignores the setting and keeps blinking.</li>
 <li>A tile blinks again for a moment after it restarts, until the main module sends it its settings.</li>
 </ul>
 <h2 id="the-driver-station-sees-the-wrong-thing">The Driver Station sees the wrong thing<a class="headerlink" href="#the-driver-station-sees-the-wrong-thing" title="Permanent link">#</a></h2>
 <ul>
-<li><strong>FRC expects <code>frc</code>; FTC expects <code>xinput</code>.</strong> Check on the <strong>Connect</strong> screen. <code>desk</code>, <code>midi</code> and <code>sim</code> are not for the Driver Station.</li>
-<li>A mode change only takes effect once saved and the board is replugged. Until then <strong>Configure</strong> says <em>The board still reports as …</em>. Save, unplug and plug back in.</li>
+<li><strong>FRC expects <code>frc</code>; FTC expects <code>xinput</code>.</strong> The setup decides it: <strong>Robot gamepad → FRC</strong> or <strong>→ FTC</strong>. <code>desk</code>, <code>midi</code> and <code>sim</code> are not for the Driver Station.</li>
+<li>A mode change only takes effect once saved and the board is replugged. Save, unplug and plug back in.</li>
 <li>Under FTC, bind the pad with Start+A or Start+B as usual. A key bound as a Start+A or Start+B combo does it in one press (see <a href="../configuring/binding.html">Binding buttons</a>).</li>
 </ul>
-<p>Use <strong>Diagnose → Test</strong> to settle where the problem is: it makes the board report presses with no tile involved. If the Driver Station sees those, everything from the board to the laptop is fine and the problem is on the bus or in the bindings.</p>
+<p>Use <strong>The button test</strong> on <strong>Check your board</strong> to settle where the problem is: it makes the board report presses with no tile involved. If the Driver Station sees those, everything from the board to the laptop is fine and the problem is on the bus or in the bindings.</p>
 <h2 id="a-key-does-nothing-in-keyboard-midi-or-sim-mode">A key does nothing in keyboard, MIDI or sim mode<a class="headerlink" href="#a-key-does-nothing-in-keyboard-midi-or-sim-mode" title="Permanent link">#</a></h2>
 <ul>
 <li><strong>The mode has not changed yet.</strong> The board keeps doing what it did until it is saved and replugged. A key set to Mute that does nothing usually means the board is still a gamepad.</li>
-<li><strong>The key has no action for this mode.</strong> Each mode has its own setting per key. Select the key on <strong>Configure</strong> with the right <strong>Mode</strong> chosen and check what it sends.</li>
-<li><strong>In <code>sim</code>, the game shows a different button number</strong> from the one you expected: check the number in the key&rsquo;s inspector. Numbers run tile by tile in address order, so a tile at a lower address than you thought shifts them.</li>
+<li><strong>The key has no action for this mode.</strong> Each mode has its own setting per key. Choose the setup for the mode and check what the key sends.</li>
+<li><strong>In <code>sim</code>, the game shows a different button number</strong> from the one you expected: check the number on <strong>Sim rig</strong>. Numbers run tile by tile in address order, so a tile at a lower address than you thought shifts them.</li>
 </ul>
 <h2 id="leds-are-dimmer-than-i-set-them">LEDs are dimmer than I set them<a class="headerlink" href="#leds-are-dimmer-than-i-set-them" title="Permanent link">#</a></h2>
-<p>The power budget is limiting them. The board lowers global brightness until the panel fits the current it can draw from USB. <strong>Diagnose → Power</strong> shows the budget, the worst case and the brightness in use. Raise the budget if the port genuinely supplies more.</p>
-<p>If the panel cannot fit even at minimum brightness, the LEDs are held off and a fault is raised — the same view says so.</p>
+<p>The power budget is limiting them. The board lowers global brightness until the panel fits the current it can draw from USB. <strong>Your board</strong> shows the budget, the worst case and the brightness in use. Raise the budget if the port genuinely supplies more.</p>
+<p>If the panel cannot fit even at minimum brightness, the LEDs are held off and a fault is raised.</p>
 <h2 id="my-configuration-disappeared">My configuration disappeared<a class="headerlink" href="#my-configuration-disappeared" title="Permanent link">#</a></h2>
-<p>It was probably never saved. Changes work immediately but live in RAM until <strong>Save</strong> is pressed. Unplugging before that discards them.</p>
+<p>It was probably never saved. Changes work immediately but live in RAM until <strong>Save to the board</strong> is pressed; the header says <em>not saved</em> until then. Unplugging before that discards them.</p>
 <h2 id="everything-worked-yesterday">Everything worked yesterday<a class="headerlink" href="#everything-worked-yesterday" title="Permanent link">#</a></h2>
-<p>Check firmware versions on <strong>Connect</strong> and <strong>Diagnose</strong>. A tile updated to firmware the main module does not understand is reported as incompatible and is not used.</p>
+<p>Check firmware versions on the <strong>Firmware</strong> page. A tile updated to firmware the main module does not understand is reported as incompatible and is not used: update the main module too.</p>
+<h2 id="a-tile-is-stuck-in-update-mode">A tile is stuck in update mode<a class="headerlink" href="#a-tile-is-stuck-in-update-mode" title="Permanent link">#</a></h2>
+<p>A tile whose update stopped partway — a cable knocked, the power lost — waits in update mode with its keys and lights off. It is not broken. The <strong>Firmware</strong> page shows it as <em>Stopped partway through an update</em>: check its cable, then press <strong>Finish the update</strong>.</p>
     </article>
     <nav class="pager-row"><a class="pager prev" href="../reference/commands.html"><span class="pager-label">Previous</span><span class="pager-title">Serial command reference</span></a></nav>
     <footer class="page-footer">
@@ -199,6 +201,8 @@
 <li><a href="#my-configuration-disappeared">My configuration disappeared</a>
 </li>
 <li><a href="#everything-worked-yesterday">Everything worked yesterday</a>
+</li>
+<li><a href="#a-tile-is-stuck-in-update-mode">A tile is stuck in update mode</a>
 </li>
 </ul>
   </aside>

@@ -102,12 +102,12 @@
       <h1 id="midi">MIDI<a class="headerlink" href="#midi" title="Permanent link">#</a></h1>
 <p>In <code>midi</code> mode the board is a USB MIDI controller called <strong>BBR Button Board</strong>. Music programs, lighting desks (QLC+, Lightkey) and stream tools (Bitfocus Companion, or OBS with a MIDI plugin) all read it, with no driver, on Windows, macOS, Linux, iPad, Android and ChromeOS.</p>
 <p>It is also the one mode in which the program can <strong>light the keys</strong>, the way it lights pads on a commercial controller.</p>
-<p>To turn it on, see <a href="usb-modes.html">USB modes</a>: pick <strong>MIDI</strong>, Save, unplug and plug back in.</p>
+<p>To turn it on, choose <strong>MIDI controller</strong> in the config app, save, and plug the board back in when the Save step asks. See <a href="usb-modes.html">USB modes</a>.</p>
 <div class="hint hint-warning">
 <p>MIDI mode has not yet been tested with real music software. Try it with your own program before relying on it.</p>
 </div>
 <h2 id="choosing-what-a-key-sends">Choosing what a key sends<a class="headerlink" href="#choosing-what-a-key-sends" title="Permanent link">#</a></h2>
-<p>Go to <strong>Configure</strong>, select a key, and choose under <strong>Sends</strong>:</p>
+<p>On <strong>Make your MIDI controller</strong>, click a key, or press it on the board, and choose what it sends:</p>
 <table>
 <thead>
 <tr>
@@ -123,7 +123,7 @@
 <td>Note Off</td>
 </tr>
 <tr>
-<td><strong>Controller (CC)</strong></td>
+<td><strong>Controller</strong></td>
 <td>That controller at 127</td>
 <td>That controller at 0</td>
 </tr>
@@ -135,26 +135,27 @@
 </tbody>
 </table>
 <p>Pick the number, 0 to 127, and the channel, 1 to 16. Note 60 is middle C. Most programs call it C4; Ableton and FL Studio call it C3. The app shows both the number and the name.</p>
-<p>A key that has no button number gets a spare one by itself.</p>
+<p>A key that has no button number gets a spare one by itself. <strong>Make it send nothing</strong> clears it.</p>
+<p>To set a whole pad at once, <strong>Lay out <em>n</em> notes</strong> gives every key a note in order, tile by tile, starting from the note in <strong>From note</strong> (36 unless you change it).</p>
 <ul>
 <li>The keys have no velocity: every note is 127.</li>
 <li>A controller stays at 127 for as long as the key is held, so <code>CC 64</code> on a key works as a sustain pedal.</li>
 <li>Two keys on the same note sound it once. The note ends when the last of them is let go.</li>
 </ul>
-<h3 id="learn-from-the-computer">Learn from the computer<a class="headerlink" href="#learn-from-the-computer" title="Permanent link">#</a></h3>
-<p>Press <strong>Learn from the computer…</strong>, then, in your program, light the pad you want or move the control. The next note or controller the program sends is taken for that key.</p>
+<h3 id="learn-from-your-music-program">Learn from your music program<a class="headerlink" href="#learn-from-your-music-program" title="Permanent link">#</a></h3>
+<p>Press <strong>Learn from your music program</strong>, then, in your program, light the pad you want or move the control. The next note or controller the program sends is taken for that key.</p>
 <h2 id="lights">Lights<a class="headerlink" href="#lights" title="Permanent link">#</a></h2>
 <p>When the program sends a key&rsquo;s own note or controller back to the board, the key lights in its LED colour, or white if it has none. A Note Off, or a value of 0, turns it dark. So a program that lights its pads on a controller lights them here too, with nothing to set up beyond choosing the note.</p>
 <p>Until the program first sends to a key, the key shows its normal colour. A program change has no light.</p>
 <h2 id="knobs">Knobs<a class="headerlink" href="#knobs" title="Permanent link">#</a></h2>
-<p>Select an encoder and tick <strong>Send a controller</strong> under <strong>Knob</strong>. Choose the CC number and channel.</p>
+<p>Click a knob and choose <strong>A controller</strong>, then the CC number and channel. <strong>Learn from your music program</strong> works here too.</p>
 <p>The knob sends <strong>relative</strong> values: 64 plus the number of clicks since the last message, so 65 is one click clockwise and 63 one click anticlockwise. In your program, set the control to <strong>Relative (64)</strong>. Some programs call it <em>Relative 2</em> or <em>binary offset</em>.</p>
-<p>A knob without a controller presses its two direction buttons, one press per click, and each sends its own note.</p>
+<p><strong>Two notes</strong> sends a note per click instead: one note turning clockwise, another anticlockwise, each played briefly. Use it to step through presets, scenes or a cue list in a program that has no relative controls. <strong>Nothing</strong> leaves the knob silent. Pressing the knob is a key like any other.</p>
 <h2 id="safety">Safety<a class="headerlink" href="#safety" title="Permanent link">#</a></h2>
 <ul>
 <li>Binding a key, or any change to the configuration, ends every sounding note first.</li>
 <li>A tile that is unplugged or stops answering ends its notes at once.</li>
-<li>The <strong>Test</strong> patterns on <strong>Diagnose</strong> are refused in <code>midi</code>, as they would play every note at once.</li>
+<li>The button test on <strong>Check your board</strong> is refused in <code>midi</code>, as it would play every note at once.</li>
 <li>There is no time limit on a held note. A sustain pedal held for minutes is normal.</li>
 </ul>
     </article>
@@ -169,7 +170,7 @@
 <ul class="toc-list">
 <li><a href="#choosing-what-a-key-sends">Choosing what a key sends</a>
 <ul class="toc-sub">
-<li><a href="#learn-from-the-computer">Learn from the computer</a></li>
+<li><a href="#learn-from-your-music-program">Learn from your music program</a></li>
 </ul>
 </li>
 <li><a href="#lights">Lights</a>

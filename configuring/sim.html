@@ -101,12 +101,12 @@
     <article class="prose">
       <h1 id="flight-and-driving-sims">Flight and driving sims<a class="headerlink" href="#flight-and-driving-sims" title="Permanent link">#</a></h1>
 <p>In <code>sim</code> mode the board is a large joystick: <strong>128 buttons, 8 axes and a hat switch</strong>. That is the most a single joystick can report on Windows, and every flight and driving sim reads it. Use it for a button box, a cockpit panel, or a set of switches.</p>
-<p>To turn it on, see <a href="usb-modes.html">USB modes</a>: pick <strong>Sim (128 buttons)</strong>, Save, unplug and plug back in.</p>
+<p>To turn it on, choose <strong>Sim rig</strong> in the config app, save, and plug the board back in when the Save step asks. See <a href="usb-modes.html">USB modes</a>.</p>
 <div class="hint hint-warning">
 <p>Sim mode has not yet been tested in a game. Check it in your sim&rsquo;s controls screen before relying on it.</p>
 </div>
 <h2 id="button-numbers">Button numbers<a class="headerlink" href="#button-numbers" title="Permanent link">#</a></h2>
-<p>Sims bind every control themselves, in the game&rsquo;s own settings. So in <code>sim</code> mode you do not choose button numbers. <strong>Every key is its own button, numbered automatically.</strong> Select a key in <strong>Configure</strong> to see its number, then bind it in the game.</p>
+<p>Sims bind every control themselves, in the game&rsquo;s own settings. So in <code>sim</code> mode you do not choose button numbers. <strong>Every key is its own button, numbered automatically.</strong> <strong>Your rig is already numbered</strong> lists every tile&rsquo;s keys and knobs with their numbers; bind them in the game as they are.</p>
 <p>The numbers run tile by tile, in address order:</p>
 <ul>
 <li>each tile&rsquo;s keys, in key order;</li>
@@ -119,9 +119,9 @@
 <p>Keys past button 128 send nothing.</p>
 <p>The 32 button numbers, groups and combos from the other modes do not apply in <code>sim</code>. LED colours, display tiles and debounce do.</p>
 <h2 id="toggles">Toggles<a class="headerlink" href="#toggles" title="Permanent link">#</a></h2>
-<p>Tick <strong>Toggle</strong> in the key&rsquo;s inspector and the key latches: each press switches the button on or off, and letting go does nothing. Use it for landing gear, lights or a master arm on an ordinary key. Toggles are all off when the board starts and after any change to the configuration. Up to 32 keys can be toggles.</p>
+<p>Turn on <strong>Toggle</strong> beside a key and it latches: each press switches the button on or off, and letting go does nothing. Use it for landing gear, lights or a master arm on an ordinary key. Toggles are all off when the board starts and after any change to the configuration. Up to 32 keys can be toggles.</p>
 <h2 id="the-hat-switch">The hat switch<a class="headerlink" href="#the-hat-switch" title="Permanent link">#</a></h2>
-<p>Four keys can make a hat switch, which flight sims use to look around. Select a key and choose <strong>Up</strong>, <strong>Right</strong>, <strong>Down</strong> or <strong>Left</strong> under <strong>Hat</strong>.</p>
+<p>Four keys can make a hat switch, which flight sims use to look around. Pick <strong>Hat up</strong>, <strong>Hat right</strong>, <strong>Hat down</strong> or <strong>Hat left</strong> in the list beside a key. A four-key tile laid out like WASD can be made the hat in one go, with <strong>Make <em>tile</em> the hat</strong>; <strong>No hat</strong> turns them back into buttons.</p>
 <ul>
 <li>One key pressed points the hat that way. Two neighbouring keys pressed together give a diagonal.</li>
 <li>Opposite keys cancel each other out.</li>
@@ -130,7 +130,7 @@
 <p>The hat can be built one key at a time.</p>
 <h2 id="knobs-and-axes">Knobs and axes<a class="headerlink" href="#knobs-and-axes" title="Permanent link">#</a></h2>
 <p>Each click of an encoder is a short press of one of its two buttons, clockwise or anticlockwise. Games bind a rotary control, such as radio tuning or trim, as two buttons.</p>
-<p>To use a knob as an <strong>axis</strong> instead, bind it to an axis in its inspector. In <code>sim</code> there are <strong>eight</strong> axes: X, Y, Z, Rx, Ry, Rz, Slider and Dial. A knob on an axis keeps its two button numbers, but never presses them. Thumbsticks on a <code>stick1</code> tile can use all eight axes too.</p>
+<p>To use a knob as an <strong>axis</strong> instead, choose <strong>An axis</strong> beside it rather than <strong>Two buttons</strong>, and pick which. In <code>sim</code> there are <strong>eight</strong> axes: X, Y, Z, Rx, Ry, Rz, Slider and Dial. A knob on an axis keeps its two button numbers, but never presses them. Thumbsticks on a <code>stick1</code> tile can use all eight axes too.</p>
 <p><code>frc</code> reports only the first four axes, so a knob on axis 5 to 8 moves only in <code>sim</code>.</p>
     </article>
     <nav class="pager-row"><a class="pager prev" href="../configuring/midi.html"><span class="pager-label">Previous</span><span class="pager-title">MIDI</span></a><a class="pager next" href="../on-the-robot/legends.html"><span class="pager-label">Next</span><span class="pager-title">Changing legends in a match</span></a></nav>

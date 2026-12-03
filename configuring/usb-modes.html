@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>USB modes · BBR Button Board</title>
-<meta name="description" content="USB modes The board can show up on USB as five different devices. The tiles, bindings, LED colours and display tiles are the same in all of them. What changes is what the computer ">
+<meta name="description" content="USB modes The board can show up on USB as five different devices. The tiles, buttons, LED colours and display tiles are the same in all of them. What changes is what the computer s">
 <link rel="canonical" href="https://buttonboard.buildingblockrobotics.com/configuring/usb-modes.html">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -100,12 +100,13 @@
   <main id="content" class="content">
     <article class="prose">
       <h1 id="usb-modes">USB modes<a class="headerlink" href="#usb-modes" title="Permanent link">#</a></h1>
-<p>The board can show up on USB as five different devices. The tiles, bindings, LED colours and display tiles are the same in all of them. What changes is what the computer sees when a key is pressed.</p>
+<p>The board can show up on USB as five different devices. The tiles, buttons, LED colours and display tiles are the same in all of them. What changes is what the computer sees when a key is pressed.</p>
+<p>You do not pick the mode by name: the setup you choose in the config app sets it.</p>
 <table>
 <thead>
 <tr>
 <th>Mode</th>
-<th>In the config app</th>
+<th>Setup in the config app</th>
 <th>The computer sees</th>
 <th>For</th>
 </tr>
@@ -113,56 +114,56 @@
 <tbody>
 <tr>
 <td><code>frc</code></td>
-<td>FRC gamepad</td>
+<td><strong>Robot gamepad → FRC</strong>, or <strong>Joystick → FRC robot</strong></td>
 <td>A joystick with 32 buttons and 4 axes</td>
 <td>The FRC Driver Station. The default</td>
 </tr>
 <tr>
 <td><code>xinput</code></td>
-<td>FTC (Xbox pad)</td>
+<td><strong>Robot gamepad → FTC</strong></td>
 <td>An Xbox 360 pad</td>
 <td>The FTC Driver Station</td>
 </tr>
 <tr>
 <td><code>desk</code></td>
-<td>Keyboard &amp; media</td>
+<td><strong>Media pad</strong></td>
 <td>A keyboard, media keys and a mouse</td>
 <td>Volume knobs, media keys, shortcuts, macro pads. See <a href="keyboard.html">Keyboard and media keys</a></td>
 </tr>
 <tr>
 <td><code>midi</code></td>
-<td>MIDI</td>
+<td><strong>MIDI controller</strong></td>
 <td>A USB MIDI controller</td>
 <td>Music programs, lighting desks, stream tools. See <a href="midi.html">MIDI</a></td>
 </tr>
 <tr>
 <td><code>sim</code></td>
-<td>Sim (128 buttons)</td>
+<td><strong>Sim rig</strong>, or <strong>Joystick → PC games</strong></td>
 <td>A joystick with 128 buttons, 8 axes and a hat</td>
-<td>Flight and driving sims. See <a href="sim.html">Flight and driving sims</a></td>
+<td>Flight and driving sims, PC games. See <a href="sim.html">Flight and driving sims</a></td>
 </tr>
 </tbody>
 </table>
 <p><code>desk</code>, <code>midi</code> and <code>sim</code> are <strong>not for competition use</strong>. Neither Driver Station reads them as a controller.</p>
 <div class="hint hint-info">
-<p><code>desk</code>, <code>midi</code> and <code>sim</code> need main module firmware <strong>0.4.0</strong> or newer. An older board refuses them; update it on the <strong>Firmware</strong> screen first. See <a href="../getting-started/firmware.html">Updating the firmware</a>.</p>
+<p><code>desk</code>, <code>midi</code> and <code>sim</code> need main module firmware <strong>0.4.0</strong> or newer. An older board refuses them; update it on the <strong>Firmware</strong> page first. See <a href="../getting-started/firmware.html">Updating the firmware</a>.</p>
 </div>
 <h2 id="switching-modes">Switching modes<a class="headerlink" href="#switching-modes" title="Permanent link">#</a></h2>
 <ol>
-<li>Pick the mode under <strong>Mode</strong> at the top of the <strong>Configure</strong> inspector, or on the <strong>Connect</strong> screen.</li>
-<li>Press <strong>Save</strong>.</li>
-<li>Unplug the board and plug it back in.</li>
+<li>Choose the setup on <strong>1 Choose a setup</strong>.</li>
+<li>Go to <strong>4 Save</strong> and press <strong>Save to the board</strong>.</li>
+<li>When it says <em>Now unplug it and plug it back in</em>, do, then press <strong>I have plugged it back in</strong>.</li>
 </ol>
-<p>The board only changes what it is when it is replugged. Until then the app shows <em>The board still reports as <code>frc</code></em>, and the keys keep doing what they did before.</p>
-<p>No drivers are needed in any mode, on Windows, macOS, Linux or ChromeOS.</p>
+<p>The board only changes what it is when it is plugged in. Until then the keys keep doing what they did before.</p>
+<p>No drivers are needed in any mode, on Windows, macOS, Linux or ChromeOS. Each mode is a separate device to the computer, so the first time a board appears in a mode, the computer sets it up as new.</p>
 <h2 id="what-carries-over">What carries over<a class="headerlink" href="#what-carries-over" title="Permanent link">#</a></h2>
 <p>Each mode keeps its own settings in the same saved configuration, so switching back and forth loses nothing. A key can be button 5 in <code>frc</code>, Ctrl+Shift+M in <code>desk</code> and note 60 in <code>midi</code> all at once. Only the setting for the current mode is used.</p>
-<p>The inspector shows only the current mode&rsquo;s options. Switch the mode and it shows the other mode&rsquo;s options instead.</p>
+<p>Each setup&rsquo;s page shows only its own mode&rsquo;s settings.</p>
 <h2 id="the-config-app-in-each-mode">The config app in each mode<a class="headerlink" href="#the-config-app-in-each-mode" title="Permanent link">#</a></h2>
 <p><code>frc</code>, <code>desk</code>, <code>midi</code> and <code>sim</code> all keep the config channel, so the app connects to the board as usual.</p>
 <p><code>xinput</code> has no config channel. To change anything on a board in <code>xinput</code>, hold the <strong>CFG</strong> button on the main module while plugging it in. That starts it in a mode the app can reach, whatever is stored.</p>
 <h2 id="testing">Testing<a class="headerlink" href="#testing" title="Permanent link">#</a></h2>
-<p>The <strong>Test</strong> card on <strong>Diagnose</strong> is refused in <code>desk</code> and <code>midi</code>. Its patterns press every button at once, and in those modes that would mean every shortcut or every note together. Press the keys themselves instead; <strong>Pressed now</strong> shows them arriving.</p>
+<p>The button test on <strong>Check your board</strong> is refused in <code>desk</code> and <code>midi</code>. Its patterns press every button at once, and in those modes that would mean every shortcut or every note together. Press the keys themselves instead: <strong>Every key</strong> shows them arriving.</p>
     </article>
     <nav class="pager-row"><a class="pager prev" href="../configuring/screen-keys.html"><span class="pager-label">Previous</span><span class="pager-title">Display tiles and legends</span></a><a class="pager next" href="../configuring/keyboard.html"><span class="pager-label">Next</span><span class="pager-title">Keyboard and media keys</span></a></nav>
     <footer class="page-footer">

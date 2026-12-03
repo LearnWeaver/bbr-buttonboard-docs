@@ -104,16 +104,16 @@
 <div class="hint hint-info">
 <p>So far <code>desk</code> has been tried on macOS, where media keys and scrolling work. It is a standard USB keyboard, so Windows, Linux, ChromeOS, iPad and Android should take it the same way; check yours before relying on it.</p>
 </div>
-<p>To turn it on, see <a href="usb-modes.html">USB modes</a>: pick <strong>Keyboard &amp; media</strong>, Save, unplug and plug back in.</p>
+<p>To turn it on, choose <strong>Media pad</strong> in the config app, save, and plug the board back in when the Save step asks. See <a href="usb-modes.html">USB modes</a>.</p>
 <h2 id="choosing-what-a-key-sends">Choosing what a key sends<a class="headerlink" href="#choosing-what-a-key-sends" title="Permanent link">#</a></h2>
-<p>Go to <strong>Configure</strong>, select a key, and use the <strong>Sends</strong> section of the inspector. Pick any of:</p>
+<p>On <strong>Make your media pad</strong>, click a key, or just press it on the board, and choose what it sends from three tabs:</p>
 <ul>
-<li><strong>A media key:</strong> volume up and down, mute, play/pause, next and previous track, screen brightness.</li>
-<li><strong>F13 to F24.</strong> No real keyboard has these keys, so apps such as OBS, Discord or a video editor can use them as shortcuts that clash with nothing.</li>
-<li><strong>A mouse action:</strong> left, right or middle click, or one step of the scroll wheel.</li>
-<li><strong>A shortcut.</strong> Click the modifiers (Ctrl, Shift, Alt, Cmd/Win) and choose the key from the list. This is how to set shortcuts the computer keeps for itself, such as Cmd+Tab or Ctrl+W.</li>
-<li><strong>Record a shortcut</strong> from the laptop&rsquo;s keyboard, or type one in the box: <code>ctrl+shift+m</code>, <code>gui+l</code>, <code>f13</code>.</li>
+<li><strong>Media:</strong> volume up and down, mute, play / pause, next and previous track, stop, screen brightness up and down, calculator, web browser.</li>
+<li><strong>Shortcut:</strong> press <strong>Record a shortcut</strong> and press it on the laptop&rsquo;s keyboard, or type it in <strong>Or type it</strong>: <code>ctrl+shift+m</code>, <code>gui+l</code>, <code>f13</code>. Typing is how to set the shortcuts the computer keeps for itself and will not let a page record, such as <code>gui+tab</code> or <code>ctrl+w</code>. <code>gui</code> is Cmd on a Mac and the Windows key on Windows.</li>
+<li><strong>Mouse:</strong> left, right or middle click, the back and forward buttons, or one step of the scroll wheel in any direction.</li>
 </ul>
+<p><strong>F13 to F24</strong> are worth knowing: no real keyboard has them, so apps such as OBS, Discord or a video editor can use them as shortcuts that clash with nothing. Type <code>f13</code> to <code>f24</code>.</p>
+<p><strong>Make it do nothing</strong> clears the key. Once a key has an action, the page says what pressing it should do, so you can try it.</p>
 <p>A key that has no button number gets a spare one by itself, so you never have to pick a number.</p>
 <p>The key&rsquo;s action is held for as long as the key is held, as on a real keyboard. Holding a key with a modifier on it (Shift, say) changes what another key sends, exactly as on a keyboard.</p>
 <div class="hint hint-info">
@@ -121,14 +121,14 @@
 </div>
 <p>One key sends one shortcut. Typing a word, or a sequence of several shortcuts, is not supported.</p>
 <h2 id="knobs">Knobs<a class="headerlink" href="#knobs" title="Permanent link">#</a></h2>
-<p>In <code>desk</code> mode each click of an encoder is one press of a button. Select the knob and choose a preset under <strong>Knob</strong>:</p>
+<p>In <code>desk</code> mode each click of an encoder sends one action. Click the knob and choose what turning it does:</p>
 <ul>
-<li><strong>Volume knob</strong></li>
-<li><strong>Scroll wheel</strong></li>
+<li><strong>Volume</strong></li>
+<li><strong>Scroll</strong></li>
 <li><strong>Brightness</strong></li>
 <li><strong>Next / previous track</strong></li>
 </ul>
-<p>Each preset sets both directions at once. To send something else, set the knob&rsquo;s two <strong>Direction buttons</strong> and give each button an action.</p>
+<p>Each sets both directions at once. For anything else, type what each way sends under <strong>Clockwise sends</strong> and <strong>Anticlockwise sends</strong>: a shortcut such as <code>ctrl+z</code>, a media key such as <code>vol_up</code> or <code>next</code>, or a mouse action such as <code>scroll_up</code>. Pressing the knob is a key like any other: <strong>What pressing it does</strong> sets it.</p>
 <h2 id="showing-the-volume-on-a-display">Showing the volume on a display<a class="headerlink" href="#showing-the-volume-on-a-display" title="Permanent link">#</a></h2>
 <p>The knob and mute key work with nothing running on the computer. To also see the volume, run <a href="https://github.com/BuildingBlockRobotics/BBRButtonBoard/blob/main/examples/ds_volume.py"><code>ds_volume.py</code></a> on the laptop. It draws the computer&rsquo;s volume as a bar on a <code>disp2</code> and follows it as the knob turns. While the sound is muted it shows <strong>MUTED</strong> and lights the mute key red.</p>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>bbr-buttonboard
@@ -141,7 +141,7 @@ python<span class="w"> </span>ds_volume.py
 <li>A key held for more than <strong>60 seconds</strong> is released, and stays released until it is let go. A stuck key never types forever. The board&rsquo;s fault event says <code>stuck</code> when this happens.</li>
 <li>Binding a key, or any change to the configuration, releases every key first, so nothing is left held down.</li>
 <li>A tile that is unplugged or stops answering releases its keys at once.</li>
-<li>The <strong>Test</strong> patterns on <strong>Diagnose</strong> are refused in <code>desk</code>, as they would press every shortcut at once.</li>
+<li>The button test on <strong>Check your board</strong> is refused in <code>desk</code>, as it would press every shortcut at once.</li>
 </ul>
 <h2 id="lock-lights">Lock lights<a class="headerlink" href="#lock-lights" title="Permanent link">#</a></h2>
 <p>The board reports the computer&rsquo;s Caps Lock, Num Lock and Scroll Lock state on the config channel as a <code>lock</code> event. See <a href="../reference/commands.html#events">Serial command reference</a>.</p>

@@ -228,7 +228,7 @@
 
 <p><code>panel.png</code> is the panel, three times life size. Nothing else needs to be installed.</p>
 <h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">#</a></h2>
-<p>Four complete programs read the robot over NetworkTables and draw it. They are in the <a href="https://github.com/BuildingBlockRobotics/BBRButtonBoard/tree/main/examples"><code>examples</code> folder</a> of BuildingBlockRobotics/BBRButtonBoard, and each section below links to its own script. Each one runs with <code>--demo</code> for a made-up robot, and <code>--mock --png out.png</code> for no board either.</p>
+<p>Five complete programs read the robot over NetworkTables and draw it. They are in the <a href="https://github.com/BuildingBlockRobotics/BBRButtonBoard/tree/main/examples"><code>examples</code> folder</a> of BuildingBlockRobotics/BBRButtonBoard, and each section below links to its own script. Each one runs with <code>--demo</code> for a made-up robot, and <code>--mock --png out.png</code> for no board either.</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"bbr-buttonboard[networktables]"</span>
 python3<span class="w"> </span>ds_swerve.py<span class="w"> </span>--team<span class="w"> </span><span class="m">1234</span>
 </code></pre></div>
@@ -268,6 +268,14 @@ python3<span class="w"> </span>ds_swerve.py<span class="w"> </span>--team<span c
 <p>The panel then shows what the robot will actually do, not just which button was pressed last.</p>
 <p>To try it before the robot code is written, <code>--mx4</code> reads the keys of an <strong>mx4</strong> on the panel instead. The three keys in a row choose L2, L3 and L4, left to right, and the key on its own above them chooses the trough. The last key pressed stays chosen, and on an mx4 with LEDs it lights yellow. <code>--keys</code> does the same with any tile: <code>--keys 3:-1,0,1,2</code> makes the three keys of the tile at address 3 choose L2, L3 and L4 (keys count from 0, and <code>-1</code> leaves L1 out).</p>
 <p>Changing level is about eight messages. Holding a level costs none.</p>
+<h3 id="a-speed-dial">A speed dial<a class="headerlink" href="#a-speed-dial" title="Permanent link">#</a></h3>
+<p><img alt="A speed dial with its needle at 1.9 m/s" src="../images/draw-speed.png" /></p>
+<p><a href="https://github.com/BuildingBlockRobotics/BBRButtonBoard/blob/main/examples/ds_speed.py"><code>ds_speed.py</code></a> draws a dial with a needle and the speed written under it. The dial face is a picture: the script draws it, stores it on the tile the first time, and after that only the needle is sent. Moving the needle puts back the part of the face it covered and draws it again in its new place. The robot publishes its speed:</p>
+<div class="highlight"><pre><span></span><code><span class="n">ChassisSpeeds</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">drive</span><span class="p">.</span><span class="na">getChassisSpeeds</span><span class="p">();</span>
+<span class="n">SmartDashboard</span><span class="p">.</span><span class="na">putNumber</span><span class="p">(</span><span class="s">"Speed"</span><span class="p">,</span><span class="w"> </span><span class="n">Math</span><span class="p">.</span><span class="na">hypot</span><span class="p">(</span><span class="n">v</span><span class="p">.</span><span class="na">vxMetersPerSecond</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="na">vyMetersPerSecond</span><span class="p">));</span>
+</code></pre></div>
+
+<p>The dial reads 0 to 5 m/s. <code>--max 20 --units ft/s</code> changes the scale and the units, and stores the new face. <code>--image dial.png</code> stores a face of your own instead: the needle turns about the point 80 across and 66 down, and sweeps 240°, from the lower left to the lower right.</p>
 <h2 id="how-fast-it-is">How fast it is<a class="headerlink" href="#how-fast-it-is" title="Permanent link">#</a></h2>
 <p>Each message to the panel takes about 6 ms of the bus&rsquo;s spare time, so roughly 150 messages a second are available, shared with LED colours and display text. Button presses are never delayed by any of it.</p>
 <table>
@@ -289,6 +297,10 @@ python3<span class="w"> </span>ds_swerve.py<span class="w"> </span>--team<span c
 <tr>
 <td>A robot moves over a stored picture</td>
 <td>2</td>
+</tr>
+<tr>
+<td>The speed dial&rsquo;s needle moves</td>
+<td>about 4, the number included</td>
 </tr>
 <tr>
 <td>One swerve module turns</td>
@@ -372,6 +384,7 @@ python3<span class="w"> </span>ds_swerve.py<span class="w"> </span>--team<span c
 <li><a href="#the-robot-on-the-field">The robot on the field</a></li>
 <li><a href="#the-reefscape-reef">The REEFSCAPE reef</a></li>
 <li><a href="#the-reef-from-the-side-what-the-robot-will-score-on">The reef from the side: what the robot will score on</a></li>
+<li><a href="#a-speed-dial">A speed dial</a></li>
 </ul>
 </li>
 <li><a href="#how-fast-it-is">How fast it is</a>

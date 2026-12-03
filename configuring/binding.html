@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Binding buttons · BBR Button Board</title>
-<meta name="description" content="Binding buttons Keys and buttons A key is a physical thing on a tile. Keys are numbered from 0 within their tile, and a key on its own does nothing. A logical button is what the Dr">
+<meta name="description" content="Binding buttons Keys and buttons A key is a physical thing on a tile. A key on its own does nothing. A logical button is what the Driver Station sees. There are 32 of them, numbere">
 <link rel="canonical" href="https://buttonboard.buildingblockrobotics.com/configuring/binding.html">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -101,55 +101,59 @@
     <article class="prose">
       <h1 id="binding-buttons">Binding buttons<a class="headerlink" href="#binding-buttons" title="Permanent link">#</a></h1>
 <h2 id="keys-and-buttons">Keys and buttons<a class="headerlink" href="#keys-and-buttons" title="Permanent link">#</a></h2>
-<p>A <strong>key</strong> is a physical thing on a tile. Keys are numbered from 0 within their tile, and a key on its own does nothing.</p>
-<p>A <strong>logical button</strong> is what the Driver Station sees. There are 32 of them, numbered 1 to 32, and they exist whether or not anything is bound to them.</p>
-<p><strong>Binding</strong> connects the two. Until a key is bound, pressing it registers nowhere.</p>
+<p>A <strong>key</strong> is a physical thing on a tile. A key on its own does nothing.</p>
+<p>A <strong>logical button</strong> is what the Driver Station sees. There are 32 of them, numbered 1 to 32, and they exist whether or not any key presses them.</p>
+<p><strong>Binding</strong> connects the two. Until a key has a button, pressing it registers nowhere.</p>
 <p>Robot code refers to the button number, so it does not change when Button 7 moves to a different key, tile, or kind of tile.</p>
-<h2 id="binding-a-key">Binding a key<a class="headerlink" href="#binding-a-key" title="Permanent link">#</a></h2>
-<p>In <strong>Configure</strong>, click the key on its tile. The <strong>Reports as</strong> panel shows the 32 buttons twice: as a numbered grid, and placed on an Xbox-style gamepad. Click a button in either view to bind the key to it. The bound button is highlighted.</p>
-<p><img src="../images/binding-reports-as.png" alt="The Reports as panel with key K1 on tile 1 bound to button 1, shown highlighted as 1 / A in the grid and as A on the gamepad" width="328"></p>
-<p>Under each number is the Xbox control that button becomes in FTC (<code>xinput</code>) mode. Buttons 25–32 have no Xbox control, so FTC mode does not send them.</p>
-<p>To bind by pressing instead, click <strong>Press a key…</strong> and press the key on the board. It takes the button shown, or the next free one if the selected key is not bound.</p>
-<p>Rebinding a key to a different button replaces the old binding, including any combo the key was part of.</p>
+<h2 id="giving-a-key-a-button">Giving a key a button<a class="headerlink" href="#giving-a-key-a-button" title="Permanent link">#</a></h2>
+<p>Choose <strong>Robot gamepad</strong>, then <strong>FRC</strong> or <strong>FTC</strong>. Click the key on the panel, or press it on the board, and pick its button on the right.</p>
+<p><strong>FRC</strong> shows the 32 numbers. The key&rsquo;s own button is blue; grey ones belong to other keys.</p>
+<p><img src="../images/binding-frc-number.png" alt="Key 1 on tile 1 is Button 1: the number grid with 1 picked, and the numbers other keys use in grey" width="340"></p>
+<p><strong>FTC</strong> shows an Xbox pad instead, and you click the button on it. An Xbox pad has 16 buttons a key can press, so FTC uses only those.</p>
+<p><strong>No button</strong> takes the key&rsquo;s button away. The panel marks every key with its button, and <strong>?</strong> where it has none. Under the panel, <em>In your robot code</em> shows the line that reads the button.</p>
+<h3 id="many-keys-at-once">Many keys at once<a class="headerlink" href="#many-keys-at-once" title="Permanent link">#</a></h3>
+<p>The bar above the panel counts the keys that have a button, and offers:</p>
+<ul>
+<li><strong>Give the rest a button</strong> — every key without one gets the lowest free button, tile by tile in the order they are plugged in.</li>
+<li><strong>Whole panel at once</strong> — select many keys, then <strong>Number them in order</strong> or <strong>Take their buttons away</strong>.</li>
+<li><strong>Teach by pressing</strong> — the next key without a button blinks orange on the panel. Press it, then choose what it should do: the next free button, <strong>The same as another key</strong> (press that key), or <strong>Leave it off for now</strong>.</li>
+</ul>
 <h2 id="groups-several-keys-one-button">Groups: several keys, one button<a class="headerlink" href="#groups-several-keys-one-button" title="Permanent link">#</a></h2>
-<p>Several keys <strong>can</strong> feed the same button. The button is pressed while any of them is down. Use this for:</p>
+<p>Several keys <strong>can</strong> press the same button. The button is pressed while any of them is down. Use this for:</p>
 <ul>
 <li>The same action reachable from two ends of a wide panel.</li>
 <li>A driver and a co-driver who each need the same override.</li>
 <li>An arcade button and a keypad key that do the same job.</li>
 </ul>
-<p>Add the key to an existing button rather than replacing it. Up to 16 keys can share one button.</p>
+<p>To add a key to a group, pick a grey number: the key becomes a second way to press it. The panel then lists the other keys under <em>is also pressed by</em>, and <strong>×</strong> takes one off. Up to 16 keys can share one button.</p>
 <h2 id="combos-one-key-several-buttons">Combos: one key, several buttons<a class="headerlink" href="#combos-one-key-several-buttons" title="Permanent link">#</a></h2>
 <p>One key can press several buttons at once, and releasing it releases them all together.</p>
-<p>This is for FTC: the Driver Station assigns a pad to <strong>gamepad 1</strong> when it sees <strong>Start+A</strong>, and to <strong>gamepad 2</strong> on <strong>Start+B</strong>. Bind each combo to one key.</p>
-<p>In <strong>Configure</strong>, click the key, then:</p>
-<ul>
-<li><strong>Start+A</strong> or <strong>Start+B</strong> sets that combo in one click.</li>
-<li><strong>Combo</strong> turns on toggling: each number you click is added to the key, or taken off it. Click <strong>Combo</strong> again to go back to picking one button.</li>
-</ul>
-<p><img src="../images/binding-start-a-combo.png" alt="The Reports as panel with key K2 on tile 2 bound as a Start+A combo: buttons 1 (A) and 8 (Start) are highlighted in the grid and on the gamepad" width="340"></p>
-<p>The key shows every button it feeds, for example <code>B1+8</code>. A combo does not take the buttons away from other keys: a key bound to Start+A and a separate key bound to Start both work.</p>
-<p>If the buttons in a combo have different LED colours, the key shows the colour of the lowest-numbered one.</p>
+<p>This is for FTC: the Driver Station assigns a pad to <strong>gamepad 1</strong> when it sees <strong>Start+A</strong>, and to <strong>gamepad 2</strong> on <strong>Start+B</strong>. Under FTC, <strong>Start + A</strong> and <strong>Start + B</strong> set those combos in one click.</p>
+<p><img src="../images/binding-ftc-start-a.png" alt="Key 6 on tile 1 presses A and Start together: both are blue on the drawn Xbox pad, and Start + A is picked below it" width="340"></p>
+<p>For any other combo, press <strong>Combo</strong>: each button you click is then added to the key, or taken off it. Press <strong>Combo</strong> again to go back to picking one button.</p>
+<p>The key shows every button it presses, for example <code>A+Start</code>. A combo does not take the buttons away from other keys: a key bound to Start+A and a separate key bound to Start both work.</p>
 <div class="hint hint-info">
 <p>The Driver Station sees every button in a combo change in the same instant, not Start first and then A. Whether the Driver Hub accepts simultaneous presses has not been tested on one yet. If it does not, bind Start and A to two separate keys.</p>
 </div>
 <h2 id="debounce">Debounce<a class="headerlink" href="#debounce" title="Permanent link">#</a></h2>
 <p>The tile debounces every key. The default is 5 ms, or 20 ms on <code>arc4</code>.</p>
-<p>To change it, select the tile in <strong>Configure</strong> and set <strong>Debounce</strong>, under the tile, from 1 to 255 ms. It applies to every key on that tile, and every press on that tile is delayed by the same amount. <strong>Default</strong> puts it back. Press <strong>Save</strong> to keep it.</p>
-<p><img src="../images/binding-debounce.png" alt="The Debounce field under a tile in Configure, set to 5 ms, the default for every key on this tile" width="421"></p>
+<p>To change it, open <strong>Your board</strong> and set <strong>Debounce, ms</strong> on the tile&rsquo;s row, from 1 to 255. It applies to every key on that tile, and every press on that tile is delayed by the same amount. Save to keep it.</p>
+<p><img src="../images/binding-debounce.png" alt="A tile's row on Your board: Debounce, ms set to 5, beside the Green light blinks switch" width="560"></p>
 <p>Raise it if a switch chatters, usually a worn arcade microswitch.</p>
 <h2 id="what-happens-when-a-tile-disappears">What happens when a tile disappears<a class="headerlink" href="#what-happens-when-a-tile-disappears" title="Permanent link">#</a></h2>
-<p>If a tile stops answering — cable pulled, board damaged — every button bound to it reads as <strong>released</strong>, immediately.</p>
-<p>Bindings to a missing tile are kept, not deleted, so a tile that is unplugged and plugged back in keeps its bindings.</p>
+<p>If a tile stops answering — cable pulled, board damaged — every button on it reads as <strong>released</strong>, immediately.</p>
+<p>Its buttons are kept, not deleted, so a tile that is unplugged and plugged back in keeps them. <strong>Your board</strong> shows it as <em>Lost</em> while it is missing, then <em>Not plugged in</em>.</p>
+<p>A tile that is not coming back can be forgotten: <strong>Forget this tile</strong> on <strong>Your board</strong> frees its address and drops its settings. Keys elsewhere keep their buttons.</p>
 <h2 id="swapping-and-replacing-tiles">Swapping and replacing tiles<a class="headerlink" href="#swapping-and-replacing-tiles" title="Permanent link">#</a></h2>
-<p>Bindings are stored against a tile&rsquo;s position on the bus, and the board remembers which physical tile was in each position.</p>
+<p>Buttons are stored against a tile&rsquo;s position on the bus, and the board remembers which physical tile was in each position.</p>
 <ul>
-<li><strong>Replace a broken tile with an identical one</strong> — the new tile takes the old one&rsquo;s place and its bindings, automatically.</li>
-<li><strong>Add another tile of the same kind</strong> — it is a new tile, and starts unbound.</li>
+<li><strong>Replace a broken tile with an identical one</strong> — the new tile takes the old one&rsquo;s place and its buttons, automatically.</li>
+<li><strong>Add another tile of the same kind</strong> — it is a new tile, and starts with no buttons.</li>
 </ul>
-<p>When the board cannot tell those two cases apart, it says so, and the config app offers the choice.</p>
+<p>When the board cannot tell those two cases apart, the new tile gets an address of its own, and starts with nothing set up. <strong>Your board</strong> then offers it on the old tile&rsquo;s row: <em>A … with nothing set up is on the bus</em>, with <strong>It replaces this one</strong>. Press it and the new tile takes the old one&rsquo;s address, its buttons, name and settings. Save to keep it. The old tile stays listed at the new tile&rsquo;s former address, to forget if it is not coming back.</p>
+<p>The same is <code>replace &lt;old&gt; &lt;new&gt;</code> on the <a href="../reference/commands.html">serial channel</a>. It needs main module firmware 0.5.1 or newer: before that, <code>replace</code> moved the old tile&rsquo;s settings away with it.</p>
 <h2 id="saving">Saving<a class="headerlink" href="#saving" title="Permanent link">#</a></h2>
-<p>Bindings work as soon as they are made, but live in RAM until you press <strong>Save</strong>. Save writes them to flash and reads them back to check.</p>
+<p>Buttons work as soon as they are set, but live in RAM until you save. <strong>Save to the board</strong> writes them to flash and reads them back to check.</p>
     </article>
     <nav class="pager-row"><a class="pager prev" href="../configuring/config-app.html"><span class="pager-label">Previous</span><span class="pager-title">The config app</span></a><a class="pager next" href="../configuring/leds.html"><span class="pager-label">Next</span><span class="pager-title">LED colours</span></a></nav>
     <footer class="page-footer">
@@ -162,7 +166,10 @@
 <ul class="toc-list">
 <li><a href="#keys-and-buttons">Keys and buttons</a>
 </li>
-<li><a href="#binding-a-key">Binding a key</a>
+<li><a href="#giving-a-key-a-button">Giving a key a button</a>
+<ul class="toc-sub">
+<li><a href="#many-keys-at-once">Many keys at once</a></li>
+</ul>
 </li>
 <li><a href="#groups-several-keys-one-button">Groups: several keys, one button</a>
 </li>

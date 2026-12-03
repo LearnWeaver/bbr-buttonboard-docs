@@ -104,38 +104,75 @@
 <div class="hint hint-warning">
 <p><strong>Chrome or Edge, on a desktop.</strong> The app uses Web Serial, which Firefox, Safari and mobile browsers do not support.</p>
 </div>
-<p>Press <strong>Connect</strong> and pick the board from the browser&rsquo;s port list. The first time, the board has to be selected by hand.</p>
-<h2 id="five-screens">Five screens<a class="headerlink" href="#five-screens" title="Permanent link">#</a></h2>
-<h3 id="connect">Connect<a class="headerlink" href="#connect" title="Permanent link">#</a></h3>
-<p>Board identity: product, firmware version, serial number, tile count, and whether the stored configuration is valid.</p>
-<p>This is also where the <strong>USB mode</strong> is set: <code>frc</code> for the FRC Driver Station, <code>xinput</code> for FTC, or <code>desk</code>, <code>midi</code> or <code>sim</code> away from the robot. Save, then unplug and plug back in: the board only changes what it is when it is replugged. See <a href="usb-modes.html">USB modes</a>.</p>
-<h3 id="configure">Configure<a class="headerlink" href="#configure" title="Permanent link">#</a></h3>
-<p>The panel as it physically is. The chain runs down the left; select a tile and it is drawn in its real layout, so you can click the key itself.</p>
-<p>The <strong>Mode</strong> row at the top of the inspector picks the USB mode too, and the inspector shows only that mode&rsquo;s options:</p>
+<p>Press <strong>Connect the board</strong> and pick the board from the browser&rsquo;s port list. The first time, the board has to be selected by hand.</p>
+<h2 id="four-steps">Four steps<a class="headerlink" href="#four-steps" title="Permanent link">#</a></h2>
+<p>The app starts from what you are building, not from the board&rsquo;s settings. The steps along the top take you through it.</p>
+<h3 id="1-choose-a-setup">1. Choose a setup<a class="headerlink" href="#1-choose-a-setup" title="Permanent link">#</a></h3>
+<p>Pick the one that sounds like your project:</p>
+<table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>The computer sees</th>
+<th>See</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Media pad</strong></td>
+<td>A keyboard with media keys and a mouse</td>
+<td><a href="keyboard.html">Keyboard and media keys</a></td>
+</tr>
+<tr>
+<td><strong>Robot gamepad</strong>, FTC or FRC</td>
+<td>An Xbox pad (FTC) or a 32-button joystick (FRC)</td>
+<td><a href="binding.html">Binding buttons</a></td>
+</tr>
+<tr>
+<td><strong>Sim rig</strong></td>
+<td>A joystick with 128 buttons, 8 axes and a hat</td>
+<td><a href="sim.html">Flight and driving sims</a></td>
+</tr>
+<tr>
+<td><strong>Joystick</strong></td>
+<td>A joystick for PC games, or for driving an FRC robot</td>
+<td><a href="../getting-started/tiles.html">The tiles</a></td>
+</tr>
+<tr>
+<td><strong>MIDI controller</strong></td>
+<td>A USB MIDI device</td>
+<td><a href="midi.html">MIDI</a></td>
+</tr>
+</tbody>
+</table>
+<p>The setup decides the board&rsquo;s <a href="usb-modes.html">USB mode</a>, and the app shows only the options that matter for it.</p>
+<h3 id="2-make-it-yours">2. Make it yours<a class="headerlink" href="#2-make-it-yours" title="Permanent link">#</a></h3>
+<p>The panel drawn as it is plugged together. Click a key or a knob, or press a key on the board, and set what it does on the right. Changes work straight away, so you can try them as you go.</p>
+<p>On RGB tiles the same panel sets each key&rsquo;s <strong>Key light</strong>. See <a href="leds.html">LED colours</a>.</p>
+<p>A big panel has two quicker ways to give keys their buttons: <strong>Whole panel at once</strong> to number or clear many keys together, and <strong>Teach by pressing</strong>, which lights each unset key in turn for you to press.</p>
+<h3 id="3-extras">3. Extras<a class="headerlink" href="#3-extras" title="Permanent link">#</a></h3>
+<p>Optional, and the same for every setup:</p>
 <ul>
-<li><strong>FRC gamepad</strong> and <strong>FTC (Xbox pad)</strong>: which logical button the key is, its group, and its LED colour. See <a href="binding.html">Binding buttons</a> and <a href="leds.html">LED colours</a>.</li>
-<li><strong>Keyboard &amp; media</strong>: the shortcut, media key or mouse action the key sends. See <a href="keyboard.html">Keyboard and media keys</a>.</li>
-<li><strong>MIDI</strong>: the note, controller or program change it sends. See <a href="midi.html">MIDI</a>.</li>
-<li><strong>Sim (128 buttons)</strong>: the key&rsquo;s button number, and whether it is a toggle or part of the hat. See <a href="sim.html">Flight and driving sims</a>.</li>
+<li><strong>Pictures</strong> — the pictures stored on a <code>disp2</code> or a <code>screenkey1</code>. See <a href="screen-keys.html">Display tiles and legends</a>.</li>
+<li><strong>Keep score</strong> — tallies the board keeps itself: keys add to them, displays show them, and the robot can reset them.</li>
+<li><strong>Scenes</strong> — how the whole panel looks for each thing the robot is doing, switched by one line of robot code. See <a href="../on-the-robot/legends.html">Changing legends in a match</a>.</li>
 </ul>
-<p>Select a display tile and the inspector offers what that tile can do instead: its <strong>Orientation</strong>, text and a bar on the panel, <strong>Messages</strong> saved under legend codes, a <strong>Picture</strong> to send or store, the tile&rsquo;s <strong>Slots</strong>, and the <strong>Legend codes</strong> that let robot code switch between them. See <a href="screen-keys.html">Display tiles and legends</a>.</p>
-<h3 id="legends">Legends<a class="headerlink" href="#legends" title="Permanent link">#</a></h3>
-<p>Every legend code, 1 to 15, and what it does across the whole board: the picture it shows, the messages it writes and the key colours it sets, with the call the robot sends for it. <strong>Edit</strong> opens the tile that holds an entry. See <a href="screen-keys.html#seeing-every-code-at-once">Seeing every code at once</a>.</p>
-<h3 id="diagnose">Diagnose<a class="headerlink" href="#diagnose" title="Permanent link">#</a></h3>
-<p>The state of the bus.</p>
+<h3 id="4-save">4. Save<a class="headerlink" href="#4-save" title="Permanent link">#</a></h3>
+<p>The Save step lists what will be written to the board, then writes it. If the setup changes the USB mode, it asks you to unplug the board and plug it back in: the board only changes what it is when it is plugged in.</p>
+<h2 id="your-board">Your board<a class="headerlink" href="#your-board" title="Permanent link">#</a></h2>
+<p><strong>Your board</strong>, at the top right, is for the board itself, whatever it is set up as:</p>
 <ul>
-<li><strong>Tiles</strong> — every tile the board knows about, its kind, its firmware, whether it is online, and which keys are down right now.</li>
-<li><strong>Counters</strong> — checksum errors and missed replies per tile. Both should sit at zero; a tile that is steadily accumulating either has a cable problem.</li>
-<li><strong>Power</strong> — the LED power budget, the worst-case draw of the current panel, and the brightness that fits it.</li>
-<li><strong>Test</strong> — makes the board report button presses with no tile involved, for checking the Driver Station end on its own.</li>
+<li>Every tile: its name (click it to rename), kind, address, firmware and whether it is online. A tile that is not plugged in shows as <strong>Not plugged in</strong>, and <strong>Forget this tile</strong> clears it if it is not coming back.</li>
+<li>Per tile: <strong>Debounce</strong>, the <strong>Green light blinks</strong> status light, <strong>Upside down</strong> for a display fitted that way, and a sounder&rsquo;s volume or a gauge&rsquo;s brightness.</li>
+<li><strong>Find tiles again</strong>, the LED <strong>Power budget</strong>, <strong>Flash the main module&rsquo;s light on every press</strong>, and the whole setup as a file (<strong>Download it</strong>, <strong>Load one…</strong>), for a spare board or a backup.</li>
 </ul>
-<h3 id="firmware">Firmware<a class="headerlink" href="#firmware" title="Permanent link">#</a></h3>
-<p>Updates for the tiles over the bus, and for the main module over USB. See <a href="../getting-started/firmware.html">Updating the firmware</a>.</p>
+<p>From there, <strong>Check your board</strong> tests the hardware: press every key and watch each one tick off, read each cable&rsquo;s error counts, make the board press its own buttons for the Driver Station, and read the messages between the page and the board. <strong>Firmware</strong> updates the tiles and the main module. See <a href="../getting-started/firmware.html">Updating the firmware</a>.</p>
 <h2 id="saved-versus-not-saved">Saved versus not saved<a class="headerlink" href="#saved-versus-not-saved" title="Permanent link">#</a></h2>
-<p>Changes take effect <strong>immediately</strong> — bind a key and it works on the next press — but they live in RAM until you press <strong>Save</strong>. The app shows when there are unsaved changes.</p>
+<p>Changes take effect <strong>immediately</strong>, so a key works on the next press, but they live in RAM until you save. The header shows <em>Trying it live · not saved</em> until you do.</p>
 <p>A power cycle discards unsaved changes and returns the board to its last saved configuration.</p>
+<p>Pictures are the exception: they are stored on the tile as soon as they are sent, and need no Save.</p>
 <h2 id="without-a-board">Without a board<a class="headerlink" href="#without-a-board" title="Permanent link">#</a></h2>
-<p>The config app runs against a built-in fake board with a few tiles on it, so the interface can be used with nothing plugged in.</p>
+<p><strong>Try the demo board</strong> runs the app against a built-in fake board with a panel of tiles on it, so the interface can be used with nothing plugged in. Nothing you do there reaches a real board.</p>
     </article>
     <nav class="pager-row"><a class="pager prev" href="../getting-started/firmware.html"><span class="pager-label">Previous</span><span class="pager-title">Updating the firmware</span></a><a class="pager next" href="../configuring/binding.html"><span class="pager-label">Next</span><span class="pager-title">Binding buttons</span></a></nav>
     <footer class="page-footer">
@@ -146,14 +183,15 @@
   <aside class="onpage" aria-label="On this page">
     <p class="toc-title">On this page</p>
 <ul class="toc-list">
-<li><a href="#five-screens">Five screens</a>
+<li><a href="#four-steps">Four steps</a>
 <ul class="toc-sub">
-<li><a href="#connect">Connect</a></li>
-<li><a href="#configure">Configure</a></li>
-<li><a href="#legends">Legends</a></li>
-<li><a href="#diagnose">Diagnose</a></li>
-<li><a href="#firmware">Firmware</a></li>
+<li><a href="#1-choose-a-setup">1. Choose a setup</a></li>
+<li><a href="#2-make-it-yours">2. Make it yours</a></li>
+<li><a href="#3-extras">3. Extras</a></li>
+<li><a href="#4-save">4. Save</a></li>
 </ul>
+</li>
+<li><a href="#your-board">Your board</a>
 </li>
 <li><a href="#saved-versus-not-saved">Saved versus not saved</a>
 </li>

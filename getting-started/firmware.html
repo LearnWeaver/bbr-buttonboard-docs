@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Updating the firmware · BBR Button Board</title>
-<meta name="description" content="Updating the firmware Tiles and the main module update in different ways. Both start from the Firmware screen of the config app. Tiles Tiles update over the bus. Nothing is unplugg">
+<meta name="description" content="Updating the firmware Tiles and the main module update in different ways. Both start from the Firmware page of the config app: open Your board, then Firmware. When anything has new">
 <link rel="canonical" href="https://buttonboard.buildingblockrobotics.com/getting-started/firmware.html">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -100,29 +100,35 @@
   <main id="content" class="content">
     <article class="prose">
       <h1 id="updating-the-firmware">Updating the firmware<a class="headerlink" href="#updating-the-firmware" title="Permanent link">#</a></h1>
-<p>Tiles and the main module update in different ways. Both start from the <strong>Firmware</strong> screen of the config app.</p>
+<p>Tiles and the main module update in different ways. Both start from the <strong>Firmware</strong> page of the config app: open <strong>Your board</strong>, then <strong>Firmware</strong>. When anything has newer firmware, the app also says so at the top of the page, with an <strong>Update</strong> button that goes there.</p>
 <h2 id="tiles">Tiles<a class="headerlink" href="#tiles" title="Permanent link">#</a></h2>
 <p>Tiles update <strong>over the bus</strong>. Nothing is unplugged and no programmer is needed. One tile updates at a time; the rest of the chain keeps working.</p>
 <ol>
-<li>Open <strong>Firmware</strong> in the config app.</li>
-<li>Any tile running older firmware than the images the site carries is listed with an <strong>Update</strong> button.</li>
+<li>Open <strong>Firmware</strong>.</li>
+<li>Any tile running older firmware than the site carries shows <strong>Update to</strong> and the version. <strong>Update every tile</strong> does them all, one after another.</li>
 <li>Press it and wait. Progress is shown as it goes.</li>
 </ol>
-<p>The tile drops out of the chain for a few seconds and rejoins when it is done. Its address and its bindings are untouched.</p>
+<p>The tile drops out of the chain for a few seconds and rejoins when it is done. Its address and its settings are untouched.</p>
 <div class="hint hint-info">
-<p>A tile that loses power partway through an update is not bricked. It comes back on its old firmware.</p>
+<p><strong>An update that stops partway does not brick the tile.</strong> A tile that loses power or its connection mid-update waits in update mode, with its keys and lights off. The Firmware page shows it as <em>Stopped partway through an update</em> with a <strong>Finish the update</strong> button. Check its cable, then press it.</p>
 </div>
+<p><strong>Other versions</strong>, under a tile, lists every version the site has for it, older ones included, for going back if a new version misbehaves.</p>
 <h2 id="the-main-module">The main module<a class="headerlink" href="#the-main-module" title="Permanent link">#</a></h2>
-<p>The main module updates over USB by drag-and-drop. The <strong>Firmware</strong> screen shows the version it is running, the latest release, and a <strong>Download</strong> link for the latest <code>.uf2</code> file. Download it first.</p>
+<p>The main module updates over USB by drag-and-drop. The <strong>Firmware</strong> page shows the version it is running and the latest release.</p>
 <ol>
-<li>Press <strong>Reboot for UF2 update</strong> in the config app. The board reboots into its bootloader, and the COM port disappears. This is expected; the config app reports the lost connection.</li>
-<li>A USB drive called <strong>RPI-RP2</strong> appears on your computer.</li>
-<li>Drag the <code>.uf2</code> file onto it. The drive disappears and the board restarts on the new firmware.</li>
+<li><strong>Download the firmware</strong>: the <code>.uf2</code> file for the latest release.</li>
+<li>Press <strong>Restart into update mode</strong>. The board restarts into its bootloader and the page loses it. This is expected.</li>
+<li>A USB drive called <strong>RPI-RP2</strong> appears on your computer. Drag the <code>.uf2</code> file onto it. The drive disappears and the board restarts on the new firmware.</li>
+<li>Connect again.</li>
 </ol>
-<p>Your configuration — bindings, LED colours, USB personality — survives the update.</p>
-<p>If the config app cannot reach the board at all, unplug the board, hold the <strong>BOOTSEL</strong> button, plug it back in, and release. <code>RPI-RP2</code> appears the same way.</p>
+<p>Your configuration — buttons, LED colours, USB mode — survives the update.</p>
+<p>If the config app cannot reach the board at all, unplug the board, hold the <strong>BOOT</strong> button, plug it back in, and release. <code>RPI-RP2</code> appears the same way.</p>
+<p><strong>Older versions</strong> lists the earlier main module releases, to download in the same way.</p>
+<div class="hint hint-info">
+<p>From firmware 0.5.0 the board has its own USB identity. The computer sees an updated board as a new device the first time, so a Driver Station may give it a new slot once.</p>
+</div>
 <h2 id="which-versions-am-i-on">Which versions am I on?<a class="headerlink" href="#which-versions-am-i-on" title="Permanent link">#</a></h2>
-<p>The <strong>Firmware</strong> screen lists the version of the main module and of every tile, next to the latest release. The main module also shows a short build code (for example <code>0e705bc</code>); quote it if you contact support. <strong>Diagnose</strong> also reports each tile&rsquo;s version. Mixed versions across tiles are fine, and Diagnose flags any tile whose protocol is not compatible.</p>
+<p>The <strong>Firmware</strong> page lists the version of the main module and of every tile, next to the latest release. <strong>Your board</strong> also shows each tile&rsquo;s version. Mixed versions across tiles are fine; a tile the main module is too old to recognise shows as <em>unknown</em>, and updating the main module fixes it.</p>
     </article>
     <nav class="pager-row"><a class="pager prev" href="../getting-started/first-run.html"><span class="pager-label">Previous</span><span class="pager-title">First run</span></a><a class="pager next" href="../configuring/config-app.html"><span class="pager-label">Next</span><span class="pager-title">The config app</span></a></nav>
     <footer class="page-footer">

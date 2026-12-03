@@ -102,7 +102,7 @@
       <h1 id="led-colours">LED colours<a class="headerlink" href="#led-colours" title="Permanent link">#</a></h1>
 <p>Tiles with RGB keys — the ones whose name ends in <code>rgb</code>, such as <code>mx4rgb</code> and <code>mx6rgb</code> — have one addressable LED under every key. There are two independent ways to drive them.</p>
 <h2 id="two-layers">Two layers<a class="headerlink" href="#two-layers" title="Permanent link">#</a></h2>
-<p><strong>Defaults</strong> are part of your saved configuration. They are what the panel looks like when it powers up: a red key for the emergency stop, blue for the intake, dark for everything unbound. Set them in the config app&rsquo;s <strong>Configure</strong> screen, and press <strong>Save</strong>.</p>
+<p><strong>Defaults</strong> are part of your saved configuration. They are what the panel looks like when it powers up: a red key for the emergency stop, blue for the intake, dark for everything unbound. Set them under <strong>Key light</strong> wherever you set a key up, in any setup, and save.</p>
 <p><strong>The live layer</strong> is set at runtime, over USB, by a companion app on the Driver Station laptop. It is never saved. Use it to, for example, flash the arm button red while the arm is out of bounds, or light the scoring buttons only when the robot is in range.</p>
 <p>In FTC mode there is no USB channel for a companion app, but the robot can still write the live layer: a rumble code can be set up to recolour keys. See <a href="../on-the-robot/legends.html#changing-a-keys-colour-the-same-way">Changing a key&rsquo;s colour the same way</a>.</p>
 <p>The live layer wins wherever both are set, per LED. Clearing it returns every LED to the saved defaults. See <a href="../driver-station/install.html">Driver Station app</a> for how to write to it.</p>
@@ -110,8 +110,8 @@
 <p>An LED colour set for a <strong>logical button</strong> moves with that button. Rebind Button 7 to a different key and its colour goes with it.</p>
 <p>LEDs that are not under a bound key — edge glow, spare positions — are addressed by tile and LED number instead.</p>
 <h2 id="a-key-with-no-button-as-an-indicator-light">A key with no button as an indicator light<a class="headerlink" href="#a-key-with-no-button-as-an-indicator-light" title="Permanent link">#</a></h2>
-<p>A key does not have to press anything to have a colour. Select a key that is not bound in <strong>Configure</strong>, and its <strong>LED</strong> section gives the key a colour of its own. It stays lit whether or not the key has a keycap, so you can pull the keycap and use that position as an indicator light.</p>
-<p>The robot can change it during a match too. The same key&rsquo;s <strong>Robot colour</strong> section works as it does for a bound key. See <a href="../on-the-robot/legends.html#changing-a-keys-colour-the-same-way">Changing a key&rsquo;s colour the same way</a>.</p>
+<p>A key does not have to press anything to have a colour. Under <strong>Robot gamepad</strong>, select a key with no button, and <strong>Key light, its own</strong> gives the key a colour of its own. It stays lit whether or not the key has a keycap, so you can pull the keycap and use that position as an indicator light.</p>
+<p>The robot can change it during a match too, in a scene, as it can any key. See <a href="../on-the-robot/legends.html#changing-a-keys-colour-the-same-way">Changing a key&rsquo;s colour the same way</a>.</p>
 <p>If you later bind the key to a button that has a colour, the button&rsquo;s colour takes over. Unbind it again and the key&rsquo;s own colour comes back.</p>
 <h2 id="effects">Effects<a class="headerlink" href="#effects" title="Permanent link">#</a></h2>
 <table>
@@ -143,17 +143,17 @@
 <p>Once set, an effect keeps running without a companion app sending anything further.</p>
 <h2 id="press-feedback">Press feedback<a class="headerlink" href="#press-feedback" title="Permanent link">#</a></h2>
 <p>By default a key flashes white while it is held, over whatever colour it was showing. Where several keys share a button, this shows which one was pressed.</p>
-<p>You can change the feedback colour, or turn it off per button.</p>
-<p>A key whose button has no colour does not flash by default: there is no LED setting for it at all. To get the flash without a colour, select the key in <strong>Configure</strong> and turn on <strong>Flash when pressed</strong> in its <strong>LED</strong> section. The key then stays dark and lights white only while it is held. The same switch turns the flash off on a key that has a colour.</p>
+<p>You can turn it off per button, and change the flash colour for the whole board: <strong>The flash while a key is held</strong> on <strong>Your board</strong>.</p>
+<p>A key whose button has no colour does not flash by default: there is no LED setting for it at all. To get the flash without a colour, turn on <strong>Flash when pressed</strong> under the key&rsquo;s <strong>Key light</strong>. The key then stays dark and lights only while it is held. The same switch turns the flash off on a key that has a colour.</p>
 <h3 id="colour-trail">Colour trail<a class="headerlink" href="#colour-trail" title="Permanent link">#</a></h3>
 <p><strong>Colour trail</strong>, beside <strong>Flash when pressed</strong>, is the other kind of feedback. Each press lights the key in a random bright colour, a different one every time. When you let go, the colour fades back to the key&rsquo;s own colour, or to dark, over about a second. Tap a handful of keys quickly and you see the trail of the keys you touched.</p>
 <p>The tile picks the colour and does the fade itself, so it reacts as fast as the flash does. A tile with older firmware shows the white flash instead. Update the tiles to get the trail.</p>
 <h2 id="brightness-and-the-power-budget">Brightness and the power budget<a class="headerlink" href="#brightness-and-the-power-budget" title="Permanent link">#</a></h2>
 <p>The whole panel runs off the USB cable, and the LEDs draw most of that power.</p>
 <p>The main module adds up the worst-case draw of every tile on the chain and lowers the <strong>global brightness</strong> until the total fits the budget. Adding another lit tile dims the whole panel slightly.</p>
-<p>The <strong>Diagnose → Power</strong> view shows all three numbers: the budget, the worst case, and the brightness actually in use. If you are running from a port that can supply more than the default, raise the budget there.</p>
+<p><strong>Your board</strong> shows all three: the <strong>Power budget, mA</strong>, what every LED white at once would draw, and the brightness the board caps them at. If you are running from a port that can supply more than the default, raise the budget there and press <strong>Apply</strong>.</p>
 <div class="hint hint-warning">
-<p>If a panel cannot fit even at minimum brightness, the board holds the LEDs off and raises a fault. The Power view says so.</p>
+<p>If a panel cannot fit even at minimum brightness, the board holds the LEDs off and raises a fault.</p>
 </div>
 <h2 id="turning-everything-off">Turning everything off<a class="headerlink" href="#turning-everything-off" title="Permanent link">#</a></h2>
 <p>There is a single &ldquo;all LEDs off&rdquo; command, and it takes priority over anything else in flight. Use it when a panel is doing something unexpected on a field.</p>
