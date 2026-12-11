@@ -73,6 +73,7 @@
 <li><a href="../configuring/leds.html">LED colours</a></li>
 <li><a href="../configuring/encoders.html">Rotary encoders</a></li>
 <li><a href="../configuring/screen-keys.html">Display tiles and legends</a></li>
+<li><a href="../configuring/counters.html">Counters</a></li>
 <li><a href="../configuring/usb-modes.html">USB modes</a></li>
 <li><a href="../configuring/keyboard.html">Keyboard and media keys</a></li>
 <li><a href="../configuring/midi.html">MIDI</a></li>
@@ -122,7 +123,7 @@
 <div class="highlight"><pre><span></span><code>cp -r BBRButtonBoard/ftc/org  TeamCode/src/main/java/
 </code></pre></div>
 
-<p>That leaves four files in <code>org/firstinspires/ftc/teamcode/buttonboard/</code>: <code>ButtonBoard</code>, <code>GamepadRumbleSink</code> and <code>RumbleSink</code> for legends, and <code>TriggerKnob</code> for <a href="../configuring/encoders.html">reading a knob</a>. If your team uses a different package root, change the <code>package</code> line in all four files to match.</p>
+<p>That leaves five files in <code>org/firstinspires/ftc/teamcode/buttonboard/</code>: <code>ButtonBoard</code>, <code>GamepadRumbleSink</code> and <code>RumbleSink</code> for legends, <code>TriggerKnob</code> for <a href="../configuring/encoders.html">reading a knob</a>, and <code>TriggerCounter</code> for <a href="../configuring/counters.html#reading-a-counter-on-a-trigger">reading a counter</a>. If your team uses a different package root, change the <code>package</code> line in all five files to match.</p>
 <p>Requires <strong>FTC SDK v7.0</strong> or newer.</p>
 <h2 id="a-minimal-opmode">A minimal OpMode<a class="headerlink" href="#a-minimal-opmode" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code><span class="nd">@TeleOp</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Button Board legends"</span><span class="p">)</span>
@@ -208,6 +209,8 @@
 <p>A code changes only the keys it names: a key keeps the colour an earlier scene gave it until another scene names it. A code followed by another within 50 ms may never arrive, so don&rsquo;t rely on it. If code 5 means &ldquo;back to normal&rdquo;, set every key your other scenes recolour to <strong>Usual</strong> in scene 5.</p>
 <p>These colours live on the board&rsquo;s live LED layer, the same one the <a href="../driver-station/install.html">Driver Station app</a> writes. They are not saved, and a power cycle or <code>led reset</code> clears them. As with an unplugged board above, call <code>refresh()</code> to put them back.</p>
 <p>The map holds up to 32 robot colours in total.</p>
+<h2 id="resetting-counters-the-same-way">Resetting counters the same way<a class="headerlink" href="#resetting-counters-the-same-way" title="Permanent link">#</a></h2>
+<p>A code can also reset or set the board&rsquo;s <a href="../configuring/counters.html">counters</a>, so each match starts at zero. Send such a code with <code>sendCode()</code> from <code>start()</code>, not with <code>showLegend()</code>, which would skip a second reset. See <a href="../configuring/counters.html#setting-counters-with-a-code">Setting counters with a code</a>.</p>
 <h2 id="setting-the-board-up-first">Setting the board up first<a class="headerlink" href="#setting-the-board-up-first" title="Permanent link">#</a></h2>
 <p>Load the pictures, save the messages and bind the codes before you switch to FTC mode. <strong>None of it can be done in FTC mode.</strong></p>
 <ol>
@@ -244,6 +247,8 @@
 </ul>
 </li>
 <li><a href="#changing-a-keys-colour-the-same-way">Changing a key’s colour the same way</a>
+</li>
+<li><a href="#resetting-counters-the-same-way">Resetting counters the same way</a>
 </li>
 <li><a href="#setting-the-board-up-first">Setting the board up first</a>
 </li>

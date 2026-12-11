@@ -73,6 +73,7 @@
 <li><a href="../configuring/leds.html">LED colours</a></li>
 <li><a href="../configuring/encoders.html">Rotary encoders</a></li>
 <li><a href="../configuring/screen-keys.html">Display tiles and legends</a></li>
+<li><a href="../configuring/counters.html">Counters</a></li>
 <li><a href="../configuring/usb-modes.html">USB modes</a></li>
 <li><a href="../configuring/keyboard.html">Keyboard and media keys</a></li>
 <li><a href="../configuring/midi.html">MIDI</a></li>
@@ -270,6 +271,34 @@
 </tbody>
 </table>
 <p><code>rgb</code> is six hex digits or <code>off</code>. <code>fx</code> is <code>solid</code>, <code>blink</code>, <code>fast</code> or <code>breathe</code>. Addresses are 1–31, logical buttons 1–32, keys count from 0.</p>
+<h3 id="counters">Counters<a class="headerlink" href="#counters" title="Permanent link">#</a></h3>
+<p>Counters need firmware newer than 0.4.1. See <a href="../configuring/counters.html">Counters</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>Every counter&rsquo;s value: <code>{"ok":true,"count":{"tips":3,"fill":27}}</code></td>
+</tr>
+<tr>
+<td><code>count set &lt;name&gt; &lt;n&gt;</code></td>
+<td>Write one counter, up to where it stops. Clears the undo history</td>
+</tr>
+<tr>
+<td><code>count reset</code></td>
+<td>Every counter back to where it starts. Clears the undo history</td>
+</tr>
+<tr>
+<td><code>count undo</code></td>
+<td>Take back the last counting press, as an undo key does: <code>"undone":false</code> when there was nothing to take back</td>
+</tr>
+</tbody>
+</table>
 <h2 id="events">Events<a class="headerlink" href="#events" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -298,6 +327,10 @@
 <tr>
 <td><code>progress</code></td>
 <td>During a tile firmware update</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>A counter changed: <code>{"ev":"count","name":"tips","v":3}</code></td>
 </tr>
 <tr>
 <td><code>player</code></td>
@@ -347,6 +380,9 @@ bbctl<span class="w"> </span>-p<span class="w"> </span>COM7<span class="w"> </sp
     <p class="toc-title">On this page</p>
 <ul class="toc-list">
 <li><a href="#the-commands">The commands</a>
+<ul class="toc-sub">
+<li><a href="#counters">Counters</a></li>
+</ul>
 </li>
 <li><a href="#events">Events</a>
 </li>

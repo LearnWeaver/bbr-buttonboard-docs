@@ -73,6 +73,7 @@
 <li><a href="../configuring/leds.html">LED colours</a></li>
 <li><a href="../configuring/encoders.html">Rotary encoders</a></li>
 <li><a href="../configuring/screen-keys.html">Display tiles and legends</a></li>
+<li><a href="../configuring/counters.html">Counters</a></li>
 <li><a href="../configuring/usb-modes.html">USB modes</a></li>
 <li><a href="../configuring/keyboard.html">Keyboard and media keys</a></li>
 <li><a href="../configuring/midi.html">MIDI</a></li>
@@ -395,6 +396,35 @@
 <div class="hint hint-warning">
 <p>Display tiles differ in size: <code>disp1</code> is <strong>21 columns × 4 rows</strong>, <code>disp2</code> <strong>13 × 8</strong> and <code>screenkey1</code> <strong>10 × 8</strong>. Take the geometry from <code>screen.cols</code> / <code>screen.rows</code>, which come from the tile&rsquo;s own descriptor, rather than hard-coding it. <code>MockBoard()</code> includes display tiles to develop against; <code>MockBoard(display=False)</code> behaves like firmware without display support, which answers <code>unknown</code>.</p>
 </div>
+<h2 id="counters">Counters<a class="headerlink" href="#counters" title="Permanent link">#</a></h2>
+<p>The tallies of <a href="../configuring/counters.html">Counters</a>. They need firmware newer than 0.4.1.</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>board.counts()</code></td>
+<td>Every counter&rsquo;s value, as <code>{name: value}</code></td>
+</tr>
+<tr>
+<td><code>board.count_set(name, n)</code></td>
+<td>Write one counter, up to where it stops</td>
+</tr>
+<tr>
+<td><code>board.count_reset()</code></td>
+<td>Every counter back to where it starts</td>
+</tr>
+<tr>
+<td><code>board.count_undo()</code></td>
+<td>Take back the last counting press. <code>False</code> when there was nothing to take back</td>
+</tr>
+</tbody>
+</table>
+<p>Each change also arrives as a <code>count</code> event, <code>{"name": "tips", "v": 3}</code>.</p>
 <h2 id="the-board-itself">The board itself<a class="headerlink" href="#the-board-itself" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -430,7 +460,7 @@
 <span class="n">unsubscribe</span> <span class="o">=</span> <span class="n">board</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"tile"</span><span class="p">,</span> <span class="n">on_tile</span><span class="p">)</span>
 </code></pre></div>
 
-<p>Names are <code>tile</code>, <code>fault</code>, <code>key</code>, <code>enc</code>, <code>stick</code>, <code>progress</code>, <code>player</code> and <code>rumble</code>, plus <code>lock</code> in <code>desk</code> mode and <code>midi</code> in <code>midi</code> mode; <code>"*"</code> receives all of them.</p>
+<p>Names are <code>tile</code>, <code>fault</code>, <code>key</code>, <code>enc</code>, <code>stick</code>, <code>progress</code>, <code>player</code>, <code>rumble</code> and <code>count</code>, plus <code>lock</code> in <code>desk</code> mode and <code>midi</code> in <code>midi</code> mode; <code>"*"</code> receives all of them.</p>
 <div class="hint hint-warning">
 <p>Callbacks run on the library&rsquo;s reader thread. Do not call <code>board</code> methods from inside one: the call blocks until it times out. Put the event on a queue and handle it in your loop.</p>
 </div>
@@ -492,6 +522,8 @@
 <ul class="toc-sub">
 <li><a href="#drawing">Drawing</a></li>
 </ul>
+</li>
+<li><a href="#counters">Counters</a>
 </li>
 <li><a href="#the-board-itself">The board itself</a>
 </li>
