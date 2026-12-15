@@ -151,6 +151,13 @@ export function createView(container, { index, bin, cat, boardT = 6.8, deckT = 1
       s.position.y = top - 3;
       g.add(s);
     }
+    // a seven-segment display stands in its window, its face under the top (openGrid) or proud of it (low profile)
+    if (spec.display) {
+      const [x0, x1, y0, y1, z0, z1] = spec.display;
+      const d = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, z1 - z0, y1 - y0), mat('screen', () => solid(SCREEN, { roughness: 0.2 })));
+      d.position.set((x0 + x1) / 2, (z0 + z1) / 2, -(y0 + y1) / 2);
+      g.add(d);
+    }
     if (kind === 'xray') {
       const b = spec.pcb || fallback.pcb;
       if (b) {

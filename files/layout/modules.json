@@ -27,13 +27,18 @@
       "name": "Displays",
       "modules": [
         { "id": "disp1", "name": "disp1", "fits": "the 128 x 32 text panel", "w": 2, "h": 1, "zip": "disp1" },
-        { "id": "disp2", "name": "disp2", "fits": "the 1.8\" colour display", "w": 2, "h": 2, "zip": "disp2" }
+        { "id": "disp2", "name": "disp2", "fits": "the 1.8\" colour display", "w": 2, "h": 2, "zip": "disp2" },
+        { "id": "seg2", "name": "seg2", "fits": "two seven-segment digits", "w": 2, "h": 1, "zip": "seg2" },
+        { "id": "seg4", "name": "seg4", "fits": "four seven-segment digits", "w": 3, "h": 1, "zip": "seg4" },
+        { "id": "bar16", "name": "bar16", "fits": "sixteen RGB LEDs as a bargraph", "w": 3, "h": 1, "zip": "bar16" }
       ]
     },
     {
       "name": "Special",
       "modules": [
-        { "id": "arc4", "name": "arc4", "fits": "four arcade buttons", "w": 2, "h": 1, "zip": "arc4" }
+        { "id": "arc4", "name": "arc4", "fits": "four arcade buttons", "w": 2, "h": 1, "zip": "arc4" },
+        { "id": "arc8", "name": "arc8", "fits": "eight arcade buttons", "w": 2, "h": 2, "zip": "arc8" },
+        { "id": "buzz1", "name": "buzz1", "fits": "a piezo sounder", "w": 2, "h": 1, "zip": "buzz1" }
       ]
     },
     {
