@@ -152,6 +152,14 @@
 <p>Click a knob and choose <strong>A controller</strong>, then the CC number and channel. <strong>Learn from your music program</strong> works here too.</p>
 <p>The knob sends <strong>relative</strong> values: 64 plus the number of clicks since the last message, so 65 is one click clockwise and 63 one click anticlockwise. In your program, set the control to <strong>Relative (64)</strong>. Some programs call it <em>Relative 2</em> or <em>binary offset</em>.</p>
 <p><strong>Two notes</strong> sends a note per click instead: one note turning clockwise, another anticlockwise, each played briefly. Use it to step through presets, scenes or a cue list in a program that has no relative controls. <strong>Nothing</strong> leaves the knob silent. Pressing the knob is a key like any other.</p>
+<h2 id="one-knob-four-controls-on-a-display">One knob, four controls, on a display<a class="headerlink" href="#one-knob-four-controls-on-a-display" title="Permanent link">#</a></h2>
+<p>An <code>enc1</code> and a <code>disp2</code> make a small synth editor with <a href="https://github.com/BuildingBlockRobotics/BBRButtonBoard/blob/main/examples/ds_midi_knob.py"><code>ds_midi_knob.py</code></a> running on the computer. Turning the knob changes a control, pressing it moves to the next one, and the display shows the control&rsquo;s name, its value and a bar. The four controls are Cutoff (CC 74), Resonance (71), Attack (73) and Release (72), which many synths answer without any setup.</p>
+<p>Set the knob to <strong>A controller</strong> and its push to <strong>Note</strong>; any numbers will do. Then:</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>bbr-buttonboard<span class="w"> </span>mido<span class="w"> </span>python-rtmidi
+python<span class="w"> </span>ds_midi_knob.py
+</code></pre></div>
+
+<p>The script reads the knob, keeps a value from 0 to 127 for each control, and sends it on through a MIDI port of its own called <strong>BBR Knob</strong>. Choose <strong>BBR Knob</strong> as the synth&rsquo;s MIDI input, not <strong>BBR Button Board</strong>. Windows cannot make a port, so create one in <a href="https://www.tobias-erichsen.de/software/loopmidi.html">loopMIDI</a> and name it: <code>python ds_midi_knob.py --out "loopMIDI Port"</code>. Close the config app first: only one program can talk to the board at a time.</p>
 <h2 id="safety">Safety<a class="headerlink" href="#safety" title="Permanent link">#</a></h2>
 <ul>
 <li>Binding a key, or any change to the configuration, ends every sounding note first.</li>
@@ -177,6 +185,8 @@
 <li><a href="#lights">Lights</a>
 </li>
 <li><a href="#knobs">Knobs</a>
+</li>
+<li><a href="#one-knob-four-controls-on-a-display">One knob, four controls, on a display</a>
 </li>
 <li><a href="#safety">Safety</a>
 </li>
