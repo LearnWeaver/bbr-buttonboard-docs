@@ -152,6 +152,14 @@
 <p>Click a knob and choose <strong>A controller</strong>, then the CC number and channel. <strong>Learn from your music program</strong> works here too.</p>
 <p>The knob sends <strong>relative</strong> values: 64 plus the number of clicks since the last message, so 65 is one click clockwise and 63 one click anticlockwise. In your program, set the control to <strong>Relative (64)</strong>. Some programs call it <em>Relative 2</em> or <em>binary offset</em>.</p>
 <p><strong>Two notes</strong> sends a note per click instead: one note turning clockwise, another anticlockwise, each played briefly. Use it to step through presets, scenes or a cue list in a program that has no relative controls. <strong>Nothing</strong> leaves the knob silent. Pressing the knob is a key like any other.</p>
+<h2 id="sliders">Sliders<a class="headerlink" href="#sliders" title="Permanent link">#</a></h2>
+<p>Click a slider and choose <strong>A controller</strong>, then the CC number and channel. <strong>Learn from your music program</strong> works here too. It needs a main module with slider support; the app tells you if yours has to be updated first.</p>
+<p>The slider sends its <strong>position</strong>, from 0 to 127, as you move it. In your program, leave the control on its normal (absolute) setting, not Relative.</p>
+<ul>
+<li>It sends nothing until it is moved, so plugging the board in never makes a level jump. The first move does take the level to where the slider is. Many programs have a <em>pickup</em> or <em>soft takeover</em> setting that avoids this.</li>
+<li><strong>Swap the ends</strong> turns it round, if your slider is mounted the other way.</li>
+<li>If it does not reach 0 or 127, use <strong>Set its ends</strong> and move it all the way to both ends.</li>
+</ul>
 <h2 id="one-knob-four-controls-on-a-display">One knob, four controls, on a display<a class="headerlink" href="#one-knob-four-controls-on-a-display" title="Permanent link">#</a></h2>
 <p>An <code>enc1</code> and a <code>disp2</code> make a small synth editor with <a href="https://github.com/BuildingBlockRobotics/BBRButtonBoard/blob/main/examples/ds_midi_knob.py"><code>ds_midi_knob.py</code></a> running on the computer. Turning the knob changes a control, pressing it moves to the next one, and the display shows the control&rsquo;s name, its value and a bar. The four controls are Cutoff (CC 74), Resonance (71), Attack (73) and Release (72), which many synths answer without any setup.</p>
 <p>Set the knob to <strong>A controller</strong> and its push to <strong>Note</strong>; any numbers will do. Then:</p>
@@ -185,6 +193,8 @@ python<span class="w"> </span>ds_midi_knob.py
 <li><a href="#lights">Lights</a>
 </li>
 <li><a href="#knobs">Knobs</a>
+</li>
+<li><a href="#sliders">Sliders</a>
 </li>
 <li><a href="#one-knob-four-controls-on-a-display">One knob, four controls, on a display</a>
 </li>

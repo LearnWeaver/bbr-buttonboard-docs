@@ -121,6 +121,14 @@
 <p>The push switch on the encoder is an ordinary key. Bind it like any other key to a logical button number.</p>
 <h2 id="zeroing">Zeroing<a class="headerlink" href="#zeroing" title="Permanent link">#</a></h2>
 <p>The board can zero any axis, or all of them, on command — at the start of a match, or when the mechanism it drives is homed. In the config app, <strong>Back to the middle</strong> zeroes the knob you have selected.</p>
+<h2 id="sliders">Sliders<a class="headerlink" href="#sliders" title="Permanent link">#</a></h2>
+<p>A <code>slider1</code> tile reports its <strong>position</strong>, so unlike an encoder it is right from the moment the robot connects, with nothing to zero. Click it under <strong>Robot gamepad</strong> and choose:</p>
+<ul>
+<li><strong>FRC:</strong> <strong>Axis 1</strong> to <strong>4</strong>. <code>getRawAxis</code> reads −1.0 at one end and 1.0 at the other. Unplugged, it reads 0, the middle.</li>
+<li><strong>FTC:</strong> the <strong>left</strong> or <strong>right trigger</strong>, 0.0 to 1.0. That trigger stops working as a button. Unplugged, it reads 0.</li>
+</ul>
+<p>Because the position is live straight away, use a slider for a position or a limit, such as arm height or top speed. Do not drive a motor straight from it.</p>
+<p>An axis or trigger has one owner: one already used by a knob, a stick or a counter is greyed out. <strong>Swap the ends</strong> turns the slider round.</p>
     </article>
     <nav class="pager-row"><a class="pager prev" href="../configuring/leds.html"><span class="pager-label">Previous</span><span class="pager-title">LED colours</span></a><a class="pager next" href="../configuring/screen-keys.html"><span class="pager-label">Next</span><span class="pager-title">Display tiles and legends</span></a></nav>
     <footer class="page-footer">
@@ -136,6 +144,8 @@
 <li><a href="#the-shaft-push">The shaft push</a>
 </li>
 <li><a href="#zeroing">Zeroing</a>
+</li>
+<li><a href="#sliders">Sliders</a>
 </li>
 </ul>
   </aside>
