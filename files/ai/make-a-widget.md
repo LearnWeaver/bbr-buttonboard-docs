@@ -13,8 +13,8 @@ A widget is one Python script. It runs on a computer the Button Board is plugged
 
 1. If what they want is clear, write the script. If something you cannot guess is missing, ask, all at once and briefly. If you can guess sensibly (a unit, a range, a limit), guess, put it in a named constant at the top, and say so.
 2. Start from the script below. Change everything above the line `the same for every widget from here down`, and add constants and helpers there. Leave what is below it alone unless the data comes from somewhere else.
-3. Give back the whole script in one code block, ready to save, then the commands to try it. Never give only the changed lines.
-4. **If you can run code, run it** with `--mock` and look at the pictures it writes. Fix what is cut off, crowded or hard to read, and run it again. If you cannot, work out where every shape ends before you answer, say plainly that you have not run it, and ask them to run it with `--mock` and tell you what they see.
+3. Give back the whole script in one code block, ready to save, then the commands to try it. Never give only the changed lines. It has to include everything below the line `the same for every widget from here down`, to the last line, `pass`: without that part it runs, prints nothing and draws nothing.
+4. **If you can run code, run it** with `--mock` and look at the pictures it writes. Fix what is cut off, crowded or hard to read, and run it again. If you cannot, list the box of every shape and text before you answer and check that no two meet by accident, say plainly that you have not run it, and ask them to run it with `--mock`, then paste back what it prints and its pictures. `OVERLAP` in what it prints is a mistake to fix.
 5. If the robot does not publish the values yet, also give the few lines of robot code that do.
 
 Never ask for a password or a key in the chat, and never write one in the script. Read it with `os.environ.get(...)` and tell them to set it themselves.
@@ -114,6 +114,26 @@ def find_display(board, addr):
     raise SystemExit(f"No {DISPLAY} that can draw is connected. Check its cable and update its firmware.")
 
 
+def overlaps(canvas):
+    """The texts that cover another shape, or are covered by one."""
+    items = [i for layer in canvas.layers for i in layer.items]
+    for n, t in enumerate(items):
+        if t[0] != "text":
+            continue
+        x0, y0, x1, y1 = t[1], t[2], t[1] + 12 * len(t[3]) - 1, t[2] + 15
+        for m, o in enumerate(items):
+            if o[0] == "poly":
+                hit = any(x0 <= ax + (bx - ax) * k / 40 <= x1 and y0 <= ay + (by - ay) * k / 40 <= y1
+                          for (ax, ay), (bx, by) in zip(o[1], o[1][1:]) for k in range(41))
+            else:
+                w, h = (o[3], o[4]) if o[0] == "fill" else (12 * len(o[3]), 16)
+                hit = m != n and o[1] <= x1 and o[2] <= y1 and o[1] + w > x0 and o[2] + h > y0
+                if o[0] == "fill" and m < n and o[5] == t[5]:       # a label on a block of its own bg colour
+                    hit = hit and not (o[1] <= x0 and o[2] <= y0 and o[1] + w > x1 and o[2] + h > y1)
+            if hit:
+                yield f"the text {t[3]!r} at ({x0}, {y0}) overlaps a {o[0]}"
+
+
 def pictures(addr=None):
     """Draw every sample to a picture, with no board."""
     for name, values in SAMPLES.items():
@@ -121,6 +141,8 @@ def pictures(addr=None):
             at = find_display(board, addr)
             canvas = board.canvas(at)
             Widget(canvas).draw(values)
+            for problem in sorted(set(overlaps(canvas))):
+                print(f"OVERLAP in {name}: {problem}")
             canvas.flush()
             board.state.panel(at).save(f"widget-{name}.png")
             print(f"wrote widget-{name}.png")
@@ -180,6 +202,62 @@ if __name__ == "__main__":
         pass
 ```
 
+## Another layout: a drawing beside a number
+
+The gauge above suits a level. To draw a thing, give it a column of its own and put the number in the other one. On a `disp2`, the title has `y` 4 to 19, the drawing `x` 0 to 59, and the number `x` 62 to 159, all below `y` 24. Nothing crosses from one column to the other. This is a two-stage elevator, green when it is at its target. It replaces `NAMES`, `SAMPLES` and `Widget`:
+
+```python
+NAMES = ["Elevator/Height", "Elevator/Target"]
+MAX_HEIGHT = 150.0                      # the top of its travel, in cm
+TOLERANCE = 2.0                         # this close to the target is there
+
+SAMPLES = {
+    "bottom": {"Elevator/Height": 0.0, "Elevator/Target": 90.0},
+    "moving": {"Elevator/Height": 48.0, "Elevator/Target": 90.0},
+    "there": {"Elevator/Height": 89.0, "Elevator/Target": 90.0},
+    "top": {"Elevator/Height": 150.0, "Elevator/Target": 150.0},
+    "no target": {"Elevator/Height": 48.0, "Elevator/Target": None},
+    "no value": {"Elevator/Height": None, "Elevator/Target": 90.0},
+    "no robot": None,
+}
+
+
+class Widget:
+    def __init__(self, canvas):
+        frame = canvas.layer()
+        frame.text(14, 4, "ELEVATOR CM", "#9A9A9A")
+        frame.fill(4, 120, 52, 4, "#9A9A9A")                # the base
+        frame.fill(10, 64, 4, 56, "#9A9A9A")                # the two outer rails, which stay still
+        frame.fill(46, 64, 4, 56, "#9A9A9A")
+        self.moving = canvas.layer()
+        self.number = canvas.layer()
+
+    def draw(self, values):
+        height, target = number(values, "Elevator/Height"), number(values, "Elevator/Target")
+        self.moving.clear()
+        self.number.clear()
+        if target is not None:                              # a mark each side, level with the carriage's middle
+            y = 113 - self.up(target, 82)
+            self.moving.fill(0, y, 8, 4, "amber")
+            self.moving.fill(52, y, 8, 4, "amber")
+        if height is None:
+            self.number.text(62, 64, "NO ROBOT" if values is None else "NO VALUE", "#9A9A9A")
+            return
+        there = target is not None and abs(height - target) <= TOLERANCE
+        colour = "green" if there else "white"
+        top = 68 - self.up(height, 40)                      # the second stage goes up half as far...
+        self.moving.fill(16, top, 3, 52, "#9A9A9A")
+        self.moving.fill(41, top, 3, 52, "#9A9A9A")
+        self.moving.fill(16, top, 28, 3, "#9A9A9A")
+        self.moving.fill(20, 110 - self.up(height, 82), 20, 10, colour)     # ...as the carriage inside it
+        text = str(round(min(999, max(-99, height))))       # what three digits can show
+        wide = 30 * len(text) - 6
+        big_number(self.number, 111 - wide // 2, 48, text, colour, w=24, h=50, t=6)
+
+    def up(self, height, pixels):
+        return round(pixels * min(1.0, max(0.0, height / MAX_HEIGHT)))
+```
+
 ## Trying it
 
 Python 3.9 or later. The library is needed for `--mock` too.
@@ -217,7 +295,7 @@ If `pip` says the environment is externally managed, make one first: `python3 -m
 - **There is one size of text**: each letter is 12 wide and 16 high, so `n` letters take `12 * n` pixels. Letters that do not fit are dropped without a word. Only the characters on a US keyboard exist: no degree sign, no arrows, no emoji.
 - **Each letter is a solid block** of its `bg` colour. On a coloured `fill`, give `bg` the same colour, or it gets a black box.
 - **For a number to read across a room**, use `big_number`. Ordinary text is for labels.
-- A solid dot is a small `fill`. A thick line is a few lines side by side.
+- A solid dot is a small `fill`. A thick line is a few lines side by side, each moved over at right angles to it: moved only up and down, an upright one stays thin.
 - Colours are `"#RRGGBB"` or one of: black, white, red, green, blue, yellow, cyan, magenta, orange, purple, pink, amber, lime, teal, alliance_red, alliance_blue. There is no "gray" or "grey": use `"#9A9A9A"`.
 - **Keep changing text the same length**, with a format such as `f"{v:4.1f}"`. It then covers the old text in one go and does not flicker.
 - About 150 messages a second reach the display, and each colour of lines or fills, and each piece of text, is one. Round a value before drawing it, so that noise does not redraw it. Do not change dozens of colours every pass.
@@ -228,6 +306,9 @@ If `pip` says the environment is externally managed, make one first: `python3 -m
 
 - One idea, readable at a glance by someone driving a robot. Leave out what they will not act on.
 - **Do not just rename the battery gauge.** Draw the thing itself: a height goes up the side, an angle turns, a position is a dot on a field, a yes or no is a whole block of colour. The number that matters most is in big digits.
+- **Text never sits on a drawing.** Each letter has a solid background, so it cuts a hole in whatever is under it. Give the drawing and the words a column or a row each.
+- Colour the thing itself to say how it is, and leave out words that say it again, such as `AT TARGET` or `MOVE ELEVATOR`. What is always on the screen should not be in the colour that means good.
+- If they want to know when something is right, and what is right changes in a match, the target has to come from the robot too. Read it as a second name, say that you added it, and give the line that publishes it. If they gave you one fixed number, a constant will do.
 - Use the whole panel, and say each thing once: a unit goes with the title or the number, not both.
 - White for what matters, `#9A9A9A` for labels, one accent colour. Red only for trouble.
 - **Never show an old value as if it were true.** With no robot, or a value that is missing, say which, as `NO ROBOT` and `NO VALUE` do above.
@@ -246,6 +327,8 @@ A WPILib robot publishes them like this:
 SmartDashboard.putNumber("Battery", RobotController.getBatteryVoltage());     // in robotPeriodic()
 SmartDashboard.putBoolean("Has Piece", intake.hasPiece());
 ```
+
+**Angles.** In WPILib, 0 is straight ahead and positive turns anticlockwise seen from above, which is the opposite of a compass. With ahead at the top of the panel, a pointer `r` long from `(cx, cy)` ends at `(cx - r * math.sin(a), cy - r * math.cos(a))`, with `a = math.radians(degrees)`. Not every robot keeps to this, so put the direction in a constant and ask them to check that turning left goes left on the display. 190 and -170 are the same direction: decide what a difference between two angles should be, the short way round or the way the mechanism can really go.
 
 A few things are there without any robot code. `/FMSInfo/IsRedAlliance` is a boolean, and `/FMSInfo/MatchNumber`, `/FMSInfo/EventName` and `/FMSInfo/GameSpecificMessage` say what they are. The match time is not: publish `DriverStation.getMatchTime()`.
 
