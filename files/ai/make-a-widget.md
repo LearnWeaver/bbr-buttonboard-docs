@@ -1,0 +1,297 @@
+# Make a widget for a Button Board display
+
+This guide is for Claude, or any AI assistant, helping someone make a widget. It is all you need to know about the Button Board: use only the calls listed here.
+
+A widget is one Python script. It runs on a computer the Button Board is plugged into, usually the Driver Station laptop, reads some values, and draws them on one small display tile. It only draws: button presses go to the robot by themselves, and a widget cannot read them or drive anything.
+
+| Tile | Pixels | Text |
+|---|---|---|
+| `disp2` | 160 wide, 128 high | 13 letters across, 8 lines |
+| `screenkey1` | 128 wide, 128 high | 10 letters across, 8 lines |
+
+## How to help
+
+1. If what they want is clear, write the script. If something you cannot guess is missing, ask, all at once and briefly. If you can guess sensibly (a unit, a range, a limit), guess, put it in a named constant at the top, and say so.
+2. Start from the script below. Change everything above the line `the same for every widget from here down`, and add constants and helpers there. Leave what is below it alone unless the data comes from somewhere else.
+3. Give back the whole script in one code block, ready to save, then the commands to try it. Never give only the changed lines.
+4. **If you can run code, run it** with `--mock` and look at the pictures it writes. Fix what is cut off, crowded or hard to read, and run it again. If you cannot, work out where every shape ends before you answer, say plainly that you have not run it, and ask them to run it with `--mock` and tell you what they see.
+5. If the robot does not publish the values yet, also give the few lines of robot code that do.
+
+Never ask for a password or a key in the chat, and never write one in the script. Read it with `os.environ.get(...)` and tell them to set it themselves.
+
+## The script
+
+This one is complete: a battery gauge. It works as it is.
+
+```python
+#!/usr/bin/env python3
+"""Battery voltage on a Button Board display."""
+import argparse
+import sys
+import time
+
+from buttonboard import Board, BoardError, MockBoard, NoBoardFound, NotConnected
+from buttonboard.companion import MappingSource, NetworkTablesSource
+
+DISPLAY = "disp2"                       # the tile to draw on: disp2 or screenkey1
+HZ = 10                                 # times a second to look for new values
+
+# The values to read: names under /SmartDashboard, or full paths starting with /
+NAMES = ["Battery"]
+
+# Made-up values, one set for each way the widget can look. None is no robot.
+SAMPLES = {
+    "full": {"Battery": 12.7},
+    "low": {"Battery": 10.4},
+    "waiting": None,
+}
+
+
+class Widget:
+    def __init__(self, canvas):
+        self.w, self.h = canvas.width, canvas.height
+        # Layers made later are drawn on top.
+        frame = canvas.layer()          # never changes, so it is drawn once, here
+        self.centre(frame, 4, "BATTERY", "#9A9A9A")
+        frame.rect(8, 80, self.w - 16, 32, "white")
+        self.bar = canvas.layer()
+        self.number = canvas.layer()
+
+    def centre(self, layer, y, text, colour):
+        layer.text((self.w - 12 * len(text)) // 2, y, text, colour)
+
+    def draw(self, values):
+        """Called HZ times a second. `values` is a dict by name, or None with no robot."""
+        volts = number(values, "Battery")
+        self.bar.clear()
+        self.number.clear()
+        if volts is None:
+            self.centre(self.number, 44, "NO DATA", "#9A9A9A")
+            return
+        colour = "red" if volts < 11 else "yellow" if volts < 12 else "green"
+        full = min(1.0, max(0.0, (volts - 9) / 4))          # 9 V is empty, 13 V is full
+        self.bar.fill(10, 82, round((self.w - 20) * full), 28, colour)
+        self.centre(self.number, 44, f"{volts:4.1f} V", "white")
+
+
+def number(values, name):
+    """A value as a number, or None if it is missing or is not one."""
+    v = (values or {}).get(name)
+    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and v == v else None
+
+
+# ---- the same for every widget from here down ----
+
+def find_display(board, addr):
+    for t in board.tiles():
+        if t["state"] == "online" and t.get("draw") and (t["addr"] == addr if addr else t["type"] == DISPLAY):
+            return t["addr"]
+    raise SystemExit(f"No {DISPLAY} that can draw is connected. Check its cable and update its firmware.")
+
+
+def pictures(addr=None):
+    """Draw every sample to a picture, with no board."""
+    for name, values in SAMPLES.items():
+        with MockBoard() as board:
+            at = find_display(board, addr)
+            canvas = board.canvas(at)
+            Widget(canvas).draw(values)
+            canvas.flush()
+            board.state.panel(at).save(f"widget-{name}.png")
+            print(f"wrote widget-{name}.png")
+
+
+def run(board, source, addr):
+    at = find_display(board, addr)
+    canvas = board.canvas(at)
+    widget = Widget(canvas)
+    # A display that was unplugged comes back blank: draw it all again.
+    board.on("tile", lambda ev: canvas.forget() if ev.get("addr") == at else None)
+    print(f"Drawing on the display at address {at}. Ctrl-C stops it.")
+    while True:
+        try:
+            widget.draw(source.poll())
+            canvas.flush()
+        except NotConnected:
+            raise
+        except BoardError as e:
+            canvas.forget()
+            print(e, file=sys.stderr)
+        time.sleep(1 / HZ)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--team", type=int, help="your team number, to find the robot")
+    ap.add_argument("--server", help="the robot's address, or localhost for a simulator")
+    ap.add_argument("--demo", action="store_true", help="show the samples in turn, with no robot")
+    ap.add_argument("--mock", action="store_true", help="no board either: save the samples as pictures")
+    ap.add_argument("--port", help="the board's serial port, if it is not found by itself")
+    ap.add_argument("--addr", type=int, help="the display's address, if there is more than one")
+    a = ap.parse_args()
+    if a.mock:
+        return pictures()
+    if a.demo:
+        shown = list(SAMPLES.values())
+        source = MappingSource(lambda: shown[int(time.monotonic() / 3) % len(shown)])
+    elif a.team or a.server:
+        source = NetworkTablesSource(team=a.team, server=a.server, identity="button-board-widget")
+        source.names(NAMES)
+    else:
+        ap.error("give --team or --server, or try --demo or --mock")
+    while True:                         # the board may be unplugged and come back
+        try:
+            with Board.open(port=a.port) as board:
+                run(board, source, a.addr)
+        except (NotConnected, NoBoardFound) as e:
+            print(f"No board: {e}. Trying again.", file=sys.stderr)
+            time.sleep(2)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        pass
+```
+
+## Trying it
+
+Python 3.9 or later. The library is needed for `--mock` too.
+
+```
+python3 -m pip install "bbr-buttonboard[networktables]"
+
+python3 widget.py --mock          # nothing plugged in: writes widget-<sample>.png
+python3 widget.py --demo          # on the real display, with the made-up values
+python3 widget.py --team 1234     # the real thing
+```
+
+If `pip` says the environment is externally managed, make one first: `python3 -m venv .venv`, then `. .venv/bin/activate`. On Windows it is `py` in place of `python3`. The board has to be in its normal `frc` mode or another mode with the config port, and only one program can use it at a time: close the config app's browser tab first.
+
+## Drawing
+
+`canvas.layer()` makes a layer: a group of shapes that change together. Shapes stay until `clear()`. So put what never changes on a layer of its own in `__init__`, and in `draw()` clear and draw the ones that move. `canvas.flush()` works out what changed and sends only that.
+
+| Call | Draws |
+|---|---|
+| `layer.line(x0, y0, x1, y1, colour)` | A line, one pixel thick |
+| `layer.poly(points, colour, closed=False)` | Lines joining a list of `(x, y)` points. Not filled |
+| `layer.rect(x, y, w, h, colour)` | The outline of a rectangle |
+| `layer.fill(x, y, w, h, colour)` | A solid rectangle. The only solid shape there is |
+| `layer.box(cx, cy, w, h, degrees, colour)` | The outline of a rectangle about its centre, turned clockwise |
+| `layer.circle(cx, cy, r, colour)` | The outline of a circle |
+| `layer.arrow(x0, y0, x1, y1, colour)` | A line with a head at the second point |
+| `layer.text(x, y, text, fg, bg="black")` | Text, its top left at `(x, y)` |
+| `layer.clear()` | Empties the layer. The panel changes at the next flush |
+
+- `(0, 0)` is the top left, `x` goes right and `y` goes down. Decimals are fine. Shapes are cut at the edge of the panel.
+- A `rect` or `fill` covers `x` to `x + w - 1` and `y` to `y + h - 1`.
+- In a layer, later shapes go on top of earlier ones.
+- Clearing a layer and drawing the same shapes again sends nothing and does not flicker, so `draw()` can start afresh every time.
+- **There is one size of text**: each letter is 12 wide and 16 high, so `n` letters take `12 * n` pixels. Letters that do not fit are dropped without a word. Only the characters on a US keyboard exist: no degree sign, no arrows, no emoji.
+- **Each letter is a solid block** of its `bg` colour. On a coloured `fill`, give `bg` the same colour, or it gets a black box.
+- **For a number to read across a room**, use `big_number` below.
+- A solid dot is a small `fill`. A thick line is a few lines side by side.
+- Colours are `"#RRGGBB"` or one of: black, white, red, green, blue, yellow, cyan, magenta, orange, purple, pink, amber, lime, teal, alliance_red, alliance_blue. There is no "gray" or "grey": use `"#9A9A9A"`.
+- **Keep changing text the same length**, with a format such as `f"{v:4.1f}"`. It then covers the old text in one go and does not flicker.
+- About 150 messages a second reach the display, and each colour of lines or fills, and each piece of text, is one. Round a value before drawing it, so that noise does not redraw it. Do not change dozens of colours every pass.
+
+**Big digits.** Add this above `Widget` if you need it. It draws digits, `-` and `.`, and returns the width it used. The usual size suits two digits; `w=28, h=50, t=6` suits three.
+
+```python
+SEGMENTS = {"0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "afgcd", "6": "afgedc",
+            "7": "abc", "8": "abcdefg", "9": "abcdfg", "-": "g"}
+
+
+def big_number(layer, x, y, text, colour, w=38, h=64, t=8):
+    """`text` in seven-segment digits, each `w` wide, `h` high and `t` thick, from (x, y)."""
+    start, half = x, (h + t) // 2
+    for c in text:
+        if c == ".":
+            layer.fill(x, y + h - t, t, t, colour)
+            x += 2 * t
+            continue
+        shapes = {"a": (x, y, w, t), "g": (x, y + half - t, w, t), "d": (x, y + h - t, w, t),
+                  "f": (x, y, t, half), "b": (x + w - t, y, t, half),
+                  "e": (x, y + half - t, t, h - half + t), "c": (x + w - t, y + half - t, t, h - half + t)}
+        for s in SEGMENTS.get(c, ""):
+            layer.fill(*shapes[s], colour)
+        x += w + t
+    return x - start - t
+```
+
+## Making it good
+
+- One idea, readable at a glance by someone driving a robot. Leave out what they will not act on.
+- White for what matters, `#9A9A9A` for labels, one accent colour. Red only for trouble.
+- **Never show an old value as if it were true.** With no robot, or a value that is missing, say so, as `NO DATA` does above.
+- Decide what a value outside its range does, such as a number with too many digits to fit. If one value is missing, still show the others.
+- Make a sample for every way it can look: normal, each warning, the largest and smallest values, and no data.
+
+## Values from the robot
+
+`source.poll()` gives a dict with every name in `NAMES`, or None when the robot is not connected. A name the robot has not published is None. Numbers come as `float` or `int`, booleans as `bool`, text as `str`, arrays as lists. Check before you use one: the robot may not have started.
+
+Names are under `/SmartDashboard` unless they start with `/`. A WPILib robot publishes them like this:
+
+```java
+SmartDashboard.putNumber("Battery", RobotController.getBatteryVoltage());     // in robotPeriodic()
+SmartDashboard.putBoolean("Has Piece", intake.hasPiece());
+```
+
+A few things are there without any robot code. `/FMSInfo/IsRedAlliance` is a boolean, and `/FMSInfo/MatchNumber`, `/FMSInfo/EventName` and `/FMSInfo/GameSpecificMessage` say what they are. The match time is not: publish `DriverStation.getMatchTime()`.
+
+## Values from somewhere else
+
+`source` can be anything with a `poll()` that returns a dict, or None for no data. It must return at once: a slow request in `draw()` or `poll()` freezes the display. So fetch in a thread, and give every request a timeout:
+
+```python
+import json
+import threading
+import urllib.request
+
+
+class Fetched:
+    """Calls fetch() every `every` seconds in the background. poll() is None once the last answer is too old."""
+
+    def __init__(self, fetch, every=60):
+        self.fetch, self.every = fetch, every
+        self.values, self.at = None, 0.0
+        threading.Thread(target=self._loop, daemon=True).start()
+
+    def _loop(self):
+        while True:
+            try:
+                self.values = self.fetch()
+                self.at = time.monotonic()
+            except Exception as e:
+                print(f"fetch failed: {type(e).__name__}: {e}", file=sys.stderr)
+            time.sleep(self.every)
+
+    def poll(self):
+        return self.values if time.monotonic() - self.at < 3 * self.every + 15 else None
+
+
+def fetch():
+    req = urllib.request.Request("https://example.com/data.json", headers={"User-Agent": "button-board-widget"})
+    with urllib.request.urlopen(req, timeout=10) as r:
+        answer = json.load(r)
+    return {"Battery": answer["volts"]}
+```
+
+Then change the rest of the script to match:
+
+- In `main()`, take out the `--team` and `--server` options, and put `else: source = Fetched(fetch, every=600)` in place of everything between `if a.demo:`'s two lines and `while True:`. Keep `--demo` and `--mock`.
+- Add `ap.add_argument("--fetch", action="store_true", help="get the values once and print them")`, and after the `--mock` lines `if a.fetch: return print(fetch())`.
+- Take out `NAMES` and the `NetworkTablesSource` import, but keep `MappingSource`: `--demo` uses it. Install plain `bbr-buttonboard`, without `[networktables]`.
+
+And when you write `fetch()`:
+
+- **`--mock` and `--demo` never call it**, so they cannot show that it works. Run `python3 widget.py --fetch` if you can. If not, ask the person to run it before anything else and paste back what it prints, unless it is private. Do not trust your memory of what a service returns: the exact form of its dates and names is where these go wrong.
+- The values can be anything `draw()` understands: numbers, text, lists. Make `SAMPLES` the same shape.
+- Ask no more often than the service allows. If you do not know, 10 minutes suits most things and once a minute is plenty. `poll()` goes on giving the last answer until three fetches in a row have failed: ask more often if that is too old to show.
+- Work out times in the time zone of the place they are about, which is often not the computer's. Use the zone or offset the service gives.
+- Say which service you chose, and what it asks of its users, such as a key, a credit, or no commercial use.
+- If Python on a Mac says `CERTIFICATE_VERIFY_FAILED`, they run `Install Certificates.command` in the Python folder in Applications. Never turn the check off.
+- On a competition field the Driver Station laptop has no internet.
