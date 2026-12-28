@@ -42,9 +42,31 @@ NAMES = ["Battery"]
 # Made-up values, one set for each way the widget can look. None is no robot.
 SAMPLES = {
     "full": {"Battery": 12.7},
-    "low": {"Battery": 10.4},
-    "waiting": None,
+    "low": {"Battery": 9.4},
+    "no value": {"Battery": None},
+    "no robot": None,
 }
+
+
+SEGMENTS = {"0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "afgcd", "6": "afgedc",
+            "7": "abc", "8": "abcdefg", "9": "abcdfg", "-": "g"}
+
+
+def big_number(layer, x, y, text, colour, w=38, h=64, t=8):
+    """`text` in seven-segment digits, each `w` wide, `h` high and `t` thick, from (x, y)."""
+    start, half = x, (h + t) // 2
+    for c in text:
+        if c == ".":
+            layer.fill(x, y + h - t, t, t, colour)
+            x += 2 * t
+            continue
+        shapes = {"a": (x, y, w, t), "g": (x, y + half - t, w, t), "d": (x, y + h - t, w, t),
+                  "f": (x, y, t, half), "b": (x + w - t, y, t, half),
+                  "e": (x, y + half - t, t, h - half + t), "c": (x + w - t, y + half - t, t, h - half + t)}
+        for s in SEGMENTS.get(c, ""):
+            layer.fill(*shapes[s], colour)
+        x += w + t
+    return x - start - t
 
 
 class Widget:
@@ -52,8 +74,8 @@ class Widget:
         self.w, self.h = canvas.width, canvas.height
         # Layers made later are drawn on top.
         frame = canvas.layer()          # never changes, so it is drawn once, here
-        self.centre(frame, 4, "BATTERY", "#9A9A9A")
-        frame.rect(8, 80, self.w - 16, 32, "white")
+        self.centre(frame, 4, "BATTERY V", "#9A9A9A")
+        frame.rect(8, 92, self.w - 16, 30, "#9A9A9A")
         self.bar = canvas.layer()
         self.number = canvas.layer()
 
@@ -66,12 +88,15 @@ class Widget:
         self.bar.clear()
         self.number.clear()
         if volts is None:
-            self.centre(self.number, 44, "NO DATA", "#9A9A9A")
+            self.centre(self.number, 46, "NO ROBOT" if values is None else "NO VALUE", "#9A9A9A")
             return
+        volts = min(99.9, max(0.0, volts))                  # what three digits can show
         colour = "red" if volts < 11 else "yellow" if volts < 12 else "green"
         full = min(1.0, max(0.0, (volts - 9) / 4))          # 9 V is empty, 13 V is full
-        self.bar.fill(10, 82, round((self.w - 20) * full), 28, colour)
-        self.centre(self.number, 44, f"{volts:4.1f} V", "white")
+        self.bar.fill(10, 94, round((self.w - 20) * full), 26, colour)
+        text = f"{volts:.1f}"
+        wide = 34 * (len(text) - 1) + 12 - 6                # the digits, the point, less the last gap
+        big_number(self.number, (self.w - wide) // 2, 30, text, "white", w=28, h=50, t=6)
 
 
 def number(values, name):
@@ -191,41 +216,21 @@ If `pip` says the environment is externally managed, make one first: `python3 -m
 - Clearing a layer and drawing the same shapes again sends nothing and does not flicker, so `draw()` can start afresh every time.
 - **There is one size of text**: each letter is 12 wide and 16 high, so `n` letters take `12 * n` pixels. Letters that do not fit are dropped without a word. Only the characters on a US keyboard exist: no degree sign, no arrows, no emoji.
 - **Each letter is a solid block** of its `bg` colour. On a coloured `fill`, give `bg` the same colour, or it gets a black box.
-- **For a number to read across a room**, use `big_number` below.
+- **For a number to read across a room**, use `big_number`. Ordinary text is for labels.
 - A solid dot is a small `fill`. A thick line is a few lines side by side.
 - Colours are `"#RRGGBB"` or one of: black, white, red, green, blue, yellow, cyan, magenta, orange, purple, pink, amber, lime, teal, alliance_red, alliance_blue. There is no "gray" or "grey": use `"#9A9A9A"`.
 - **Keep changing text the same length**, with a format such as `f"{v:4.1f}"`. It then covers the old text in one go and does not flicker.
 - About 150 messages a second reach the display, and each colour of lines or fills, and each piece of text, is one. Round a value before drawing it, so that noise does not redraw it. Do not change dozens of colours every pass.
 
-**Big digits.** Add this above `Widget` if you need it. It draws digits, `-` and `.`, and returns the width it used. The usual size suits two digits; `w=28, h=50, t=6` suits three.
-
-```python
-SEGMENTS = {"0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "afgcd", "6": "afgedc",
-            "7": "abc", "8": "abcdefg", "9": "abcdfg", "-": "g"}
-
-
-def big_number(layer, x, y, text, colour, w=38, h=64, t=8):
-    """`text` in seven-segment digits, each `w` wide, `h` high and `t` thick, from (x, y)."""
-    start, half = x, (h + t) // 2
-    for c in text:
-        if c == ".":
-            layer.fill(x, y + h - t, t, t, colour)
-            x += 2 * t
-            continue
-        shapes = {"a": (x, y, w, t), "g": (x, y + half - t, w, t), "d": (x, y + h - t, w, t),
-                  "f": (x, y, t, half), "b": (x + w - t, y, t, half),
-                  "e": (x, y + half - t, t, h - half + t), "c": (x + w - t, y + half - t, t, h - half + t)}
-        for s in SEGMENTS.get(c, ""):
-            layer.fill(*shapes[s], colour)
-        x += w + t
-    return x - start - t
-```
+**Big digits.** `big_number` in the script draws digits, `-` and `.`, and returns the width it used. `n` digits take `n * (w + t) - t` pixels, and a point `2 * t` more. The usual size suits two digits; `w=28, h=50, t=6` suits three and a point.
 
 ## Making it good
 
 - One idea, readable at a glance by someone driving a robot. Leave out what they will not act on.
+- **Do not just rename the battery gauge.** Draw the thing itself: a height goes up the side, an angle turns, a position is a dot on a field, a yes or no is a whole block of colour. The number that matters most is in big digits.
+- Use the whole panel, and say each thing once: a unit goes with the title or the number, not both.
 - White for what matters, `#9A9A9A` for labels, one accent colour. Red only for trouble.
-- **Never show an old value as if it were true.** With no robot, or a value that is missing, say so, as `NO DATA` does above.
+- **Never show an old value as if it were true.** With no robot, or a value that is missing, say which, as `NO ROBOT` and `NO VALUE` do above.
 - Decide what a value outside its range does, such as a number with too many digits to fit. If one value is missing, still show the others.
 - Make a sample for every way it can look: normal, each warning, the largest and smallest values, and no data.
 
@@ -233,7 +238,9 @@ def big_number(layer, x, y, text, colour, w=38, h=64, t=8):
 
 `source.poll()` gives a dict with every name in `NAMES`, or None when the robot is not connected. A name the robot has not published is None. Numbers come as `float` or `int`, booleans as `bool`, text as `str`, arrays as lists. Check before you use one: the robot may not have started.
 
-Names are under `/SmartDashboard` unless they start with `/`. A WPILib robot publishes them like this:
+**Use the names exactly as you were given them, and never add or remove a `/` at the front.** `Elevator/Height` is `/SmartDashboard/Elevator/Height`, which is what `SmartDashboard.putNumber("Elevator/Height", ...)` publishes. `/Elevator/Height` is somewhere else. In your answer, say the full path of each name the widget reads. If the display says `NO VALUE`, the robot is there and the name is wrong: they can look it up in Glass, Elastic or AdvantageScope.
+
+A WPILib robot publishes them like this:
 
 ```java
 SmartDashboard.putNumber("Battery", RobotController.getBatteryVoltage());     // in robotPeriodic()
