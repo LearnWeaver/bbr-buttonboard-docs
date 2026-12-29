@@ -76,6 +76,7 @@
 <li><a href="../configuring/counters.html">Counters</a></li>
 <li><a href="../configuring/usb-modes.html">USB modes</a></li>
 <li><a href="../configuring/keyboard.html" class="active">Keyboard and media keys</a></li>
+<li><a href="../configuring/desk-scripts.html">Scripts for your desk</a></li>
 <li><a href="../configuring/midi.html">MIDI</a></li>
 <li><a href="../configuring/sim.html">Flight and driving sims</a></li>
 </ul>
@@ -138,6 +139,7 @@ python<span class="w"> </span>ds_volume.py
 </code></pre></div>
 
 <p>It reads the volume from the computer itself, so the bar also follows the keyboard&rsquo;s own volume keys. macOS and Linux work as they are; Windows needs <code>pip install pycaw</code> as well. Close the config app first: only one program can talk to the board at a time.</p>
+<p>There are more like it, for music, your microphone and a focus timer: see <a href="desk-scripts.html">Scripts for your desk</a>.</p>
 <h2 id="safety">Safety<a class="headerlink" href="#safety" title="Permanent link">#</a></h2>
 <ul>
 <li>A key held for more than <strong>60 seconds</strong> is released, and stays released until it is let go. A stuck key never types forever. The board&rsquo;s fault event says <code>stuck</code> when this happens.</li>
@@ -148,7 +150,7 @@ python<span class="w"> </span>ds_volume.py
 <h2 id="lock-lights">Lock lights<a class="headerlink" href="#lock-lights" title="Permanent link">#</a></h2>
 <p>The board reports the computer&rsquo;s Caps Lock, Num Lock and Scroll Lock state on the config channel as a <code>lock</code> event. See <a href="../reference/commands.html#events">Serial command reference</a>.</p>
     </article>
-    <nav class="pager-row"><a class="pager prev" href="../configuring/usb-modes.html"><span class="pager-label">Previous</span><span class="pager-title">USB modes</span></a><a class="pager next" href="../configuring/midi.html"><span class="pager-label">Next</span><span class="pager-title">MIDI</span></a></nav>
+    <nav class="pager-row"><a class="pager prev" href="../configuring/usb-modes.html"><span class="pager-label">Previous</span><span class="pager-title">USB modes</span></a><a class="pager next" href="../configuring/desk-scripts.html"><span class="pager-label">Next</span><span class="pager-title">Scripts for your desk</span></a></nav>
     <footer class="page-footer">
       <a href="https://github.com/LearnWeaver/BBRControlBoard/edit/main/docs/gitbook/configuring/keyboard.md" rel="noopener">Edit this page on GitHub</a>
     </footer>
