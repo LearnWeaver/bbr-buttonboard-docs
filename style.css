@@ -287,6 +287,8 @@ code {
   border-radius: 5px; padding: .1em .35em; color: var(--text);
   word-break: break-word;
 }
+/* in a table, only a word too long for the page may break: "button" must not make a column 5 letters wide */
+.prose td > code, .prose th > code { word-break: normal; overflow-wrap: break-word; }
 
 .codeblock { position: relative; margin: 0 0 1.35rem; }
 .highlight {

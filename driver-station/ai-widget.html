@@ -112,25 +112,31 @@
 <p>The prompt holds what you wrote and <a href="../files/ai/make-a-widget.md">a guide to making widgets</a>, so the AI does not need to look anything up. Nothing you type here is sent anywhere until you paste it.</p>
 <h2 id="try-what-it-gives-you">Try what it gives you<a class="headerlink" href="#try-what-it-gives-you" title="Permanent link">#</a></h2>
 <ol>
-<li><a href="install.html">Install the library</a>, once:</li>
+<li>
+<p><a href="install.html">Install the library</a>, once:</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"bbr-buttonboard[networktables]"</span>
+</code></pre></div>
+
+</li>
+<li>
+<p>Save the script as <code>widget.py</code>, open a terminal in that folder, and draw it with nothing plugged in. It saves a picture for each way the widget can look:</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>widget.py<span class="w"> </span>--mock
+</code></pre></div>
+
+</li>
+<li>
+<p>Close the config app, and try it on the real display with made-up values:</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>widget.py<span class="w"> </span>--demo
+</code></pre></div>
+
+</li>
+<li>
+<p>Then with the robot, using your team number:</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>widget.py<span class="w"> </span>--team<span class="w"> </span><span class="m">1234</span>
+</code></pre></div>
+
+</li>
 </ol>
-<p><code>sh
-   python3 -m pip install "bbr-buttonboard[networktables]"</code></p>
-<ol start="2">
-<li>Save the script as <code>widget.py</code>, open a terminal in that folder, and draw it with nothing plugged in. It saves a picture for each way the widget can look:</li>
-</ol>
-<p><code>sh
-   python3 widget.py --mock</code></p>
-<ol start="3">
-<li>Close the config app, and try it on the real display with made-up values:</li>
-</ol>
-<p><code>sh
-   python3 widget.py --demo</code></p>
-<ol start="4">
-<li>Then with the robot, using your team number:</li>
-</ol>
-<p><code>sh
-   python3 widget.py --team 1234</code></p>
 <p>If it says <code>NO VALUE</code>, the robot is connected but does not publish that name. Names are under <code>/SmartDashboard</code> unless they start with <code>/</code>: look yours up in Glass, Elastic or AdvantageScope, and tell the AI the full path.</p>
 <p>On Windows, type <code>py</code> instead of <code>python3</code>. A widget that does not read the robot has no <code>--team</code>: run <code>python3 widget.py --fetch</code> to see that it gets its values, then run it with nothing after its name.</p>
 <h2 id="change-it">Change it<a class="headerlink" href="#change-it" title="Permanent link">#</a></h2>
