@@ -59,9 +59,9 @@
 <li><a href="../getting-started/tiles.html">The tiles</a></li>
 <li><a href="../getting-started/layout.html">Plan your panel</a></li>
 <li><a href="../getting-started/opengrid-board.html">The openGrid board</a></li>
-<li><a href="../getting-started/cases.html">Printing the cases</a></li>
+<li class="sub"><a href="../getting-started/cases.html">Printing the cases</a></li>
+<li class="sub"><a href="../getting-started/back-plate.html">Back plate for the leads</a></li>
 <li><a href="../getting-started/lowpro-cases.html">Low-profile cases</a></li>
-<li><a href="../getting-started/back-plate.html">Back plate for the leads</a></li>
 <li><a href="../getting-started/wiring.html">Plugging it together</a></li>
 <li><a href="../getting-started/first-run.html">First run</a></li>
 <li><a href="../getting-started/firmware.html">Updating the firmware</a></li>
@@ -72,6 +72,7 @@
 <li><a href="../configuring/binding.html">Binding buttons</a></li>
 <li><a href="../configuring/leds.html">LED colours</a></li>
 <li><a href="../configuring/encoders.html">Rotary encoders</a></li>
+<li><a href="../configuring/sliders.html">Sliders</a></li>
 <li><a href="../configuring/screen-keys.html">Display tiles and legends</a></li>
 <li><a href="../configuring/counters.html">Counters</a></li>
 <li><a href="../configuring/usb-modes.html">USB modes</a></li>
@@ -104,9 +105,7 @@
     <article class="prose">
       <h1 id="drawing-on-a-display">Drawing on a display<a class="headerlink" href="#drawing-on-a-display" title="Permanent link">#</a></h1>
 <p>A <strong>disp2</strong> can draw lines, rectangles and text anywhere on its 160 × 128 pixels: a drive base with its wheels turned, the robot on the field, a map of what has been scored. The tile does the drawing itself. Your script sends the ends of each line, never the pixels, so a picture that changes ten times a second is cheap to keep up to date.</p>
-<div class="hint hint-warning">
-<p>Drawing needs firmware 0.3.0 or newer on both the <strong>main module</strong> and the <strong>disp2</strong>: update them on the config app&rsquo;s Firmware page. Check with <code>board.tiles()</code>: a tile that can draw has <code>"draw": True</code> in its entry. A <code>screenkey1</code> on the same firmware can draw too, on its 128 × 128 panel.</p>
-</div>
+<p>A <code>screenkey1</code> can draw too, on its 128 × 128 panel. In <code>board.tiles()</code>, a tile that can draw has <code>"draw": True</code> in its entry.</p>
 <p>Not a programmer? <a href="ai-widget.html">Make a widget with AI</a> writes the script for you.</p>
 <h2 id="a-first-drawing">A first drawing<a class="headerlink" href="#a-first-drawing" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">buttonboard</span><span class="w"> </span><span class="kn">import</span> <span class="n">Board</span>

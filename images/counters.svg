@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 440" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title>Keys add to or set the counters the board keeps, displays show them, and the robot sets them with a code or reads one on a trigger</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fafbfd"/><stop offset="1" stop-color="#e9edf3"/></linearGradient>
+    <linearGradient id="case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c333d"/><stop offset="1" stop-color="#171b21"/></linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dee6"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f5"/><stop offset="1" stop-color="#98a2b0"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#101828" flood-opacity=".25"/></filter>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect width="1010" height="440" fill="url(#bg)"/>
+  <g transform="translate(0 -60)">
+  <rect x="48" y="177" width="168" height="56" rx="9" fill="url(#case)" stroke="#0d1014" filter="url(#sh)"/>
+  <rect x="48" y="190" width="13" height="30" rx="2" fill="#0d1014"/>
+  <rect x="50" y="194" width="9" height="22" rx="1.5" fill="#efe9d6"/>
+  <rect x="203" y="190" width="13" height="30" rx="2" fill="#0d1014"/>
+  <rect x="205" y="194" width="9" height="22" rx="1.5" fill="#efe9d6"/>
+  <rect x="70" y="185" width="40" height="40" rx="8" fill="#3ddc84" filter="url(#glow)" opacity=".9"/>
+  <rect x="72" y="187" width="36" height="36" rx="6" fill="#3ddc84"/>
+  <rect x="76" y="189" width="28" height="28" rx="5" fill="#3ddc84" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+  <text x="90" y="211" font-size="17" font-weight="700" fill="#0f1722" text-anchor="middle">+1</text>
+  <rect x="112" y="185" width="40" height="40" rx="8" fill="#5b9dff" filter="url(#glow)" opacity=".9"/>
+  <rect x="114" y="187" width="36" height="36" rx="6" fill="#5b9dff"/>
+  <rect x="118" y="189" width="28" height="28" rx="5" fill="#5b9dff" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+  <text x="132" y="211" font-size="17" font-weight="700" fill="#0f1722" text-anchor="middle">+5</text>
+  <rect x="156" y="187" width="36" height="36" rx="6" fill="#b9c1cc"/>
+  <rect x="160" y="189" width="28" height="28" rx="5" fill="url(#cap)"/>
+  <text x="174" y="211" font-size="17" font-weight="700" fill="#0f1722" text-anchor="middle">↺</text>
+  <rect x="806" y="137" width="136" height="136" rx="10" fill="url(#case)" stroke="#0d1014" filter="url(#sh)"/>
+  <rect x="822" y="157" width="104" height="92" rx="4" fill="#0b1530" stroke="#000"/>
+  <text x="874" y="183" font-size="16" font-weight="650" fill="#9dbdff" text-anchor="middle">SCORE</text>
+  <text x="874" y="220" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">12</text>
+  <rect x="836" y="230" width="76" height="8" rx="4" fill="#24345c"/>
+  <rect x="836" y="230" width="46" height="8" rx="4" fill="#3ddc84"/>
+  </g>
+  <rect x="404" y="77" width="202" height="136" rx="14" fill="#fff" stroke="#d0d6df" stroke-width="1.5" filter="url(#sh)"/>
+  <rect x="420" y="93" width="170" height="48" rx="9" fill="#f1f4f9"/>
+  <text x="434" y="124" font-size="18" font-weight="600" fill="#4b5563" text-anchor="start">score</text>
+  <text x="576" y="126" font-size="25" font-weight="700" fill="#23272f" text-anchor="end">12</text>
+  <rect x="420" y="149" width="170" height="48" rx="9" fill="#f1f4f9"/>
+  <text x="434" y="180" font-size="18" font-weight="600" fill="#4b5563" text-anchor="start">tips</text>
+  <text x="576" y="182" font-size="25" font-weight="700" fill="#23272f" text-anchor="end">3</text>
+  <path d="M232 145L378 145" stroke="#2f6feb" stroke-width="6" stroke-linecap="round"/>
+  <path d="M390 145L372 134L372 156z" fill="#2f6feb"/>
+  <text x="311" y="125" font-size="17" font-weight="600" fill="#2f6feb" text-anchor="middle">a press adds</text>
+  <text x="311" y="177" font-size="17" font-weight="600" fill="#2f6feb" text-anchor="middle">or sets</text>
+  <path d="M620 145L780 145" stroke="#2f6feb" stroke-width="6" stroke-linecap="round"/>
+  <path d="M792 145L774 134L774 156z" fill="#2f6feb"/>
+  <text x="706" y="125" font-size="17" font-weight="600" fill="#2f6feb" text-anchor="middle">shown as text</text>
+  <text x="706" y="177" font-size="17" font-weight="600" fill="#2f6feb" text-anchor="middle">and a bar</text>
+  <text x="132" y="247" font-size="20" font-weight="650" fill="#23272f" text-anchor="middle">Keys</text>
+  <text x="132" y="272" font-size="17" font-weight="400" fill="#5b6472" text-anchor="middle">on any tile</text>
+  <text x="874" y="247" font-size="20" font-weight="650" fill="#23272f" text-anchor="middle">Displays</text>
+  <text x="874" y="272" font-size="17" font-weight="400" fill="#5b6472" text-anchor="middle">on any display tile</text>
+  <text x="505" y="61" font-size="20" font-weight="650" fill="#23272f" text-anchor="middle">Counters</text>
+  <path d="M470 322L470 238" stroke="#d9480f" stroke-width="6" stroke-linecap="round"/>
+  <path d="M470 226L481 244L459 244z" fill="#d9480f"/>
+  <path d="M540 226L540 310" stroke="#d9480f" stroke-width="6" stroke-linecap="round"/>
+  <path d="M540 322L529 304L551 304z" fill="#d9480f"/>
+  <text x="450" y="270" font-size="17" font-weight="600" fill="#d9480f" text-anchor="end">sets them</text>
+  <text x="450" y="292" font-size="17" font-weight="600" fill="#d9480f" text-anchor="end">with a code</text>
+  <text x="560" y="270" font-size="17" font-weight="600" fill="#d9480f" text-anchor="start">reads one</text>
+  <text x="560" y="292" font-size="17" font-weight="600" fill="#d9480f" text-anchor="start">on a trigger</text>
+  <g filter="url(#sh)"><path d="M478 368v-26h54v26" fill="none" stroke="#2c333d" stroke-width="9" stroke-linejoin="round"/><circle cx="505" cy="342" r="9" fill="#ffb020"/>
+  <circle cx="452" cy="403" r="15" fill="#171b21"/><circle cx="452" cy="403" r="6" fill="#98a2b0"/>
+  <circle cx="505" cy="403" r="15" fill="#171b21"/><circle cx="505" cy="403" r="6" fill="#98a2b0"/>
+  <circle cx="558" cy="403" r="15" fill="#171b21"/><circle cx="558" cy="403" r="6" fill="#98a2b0"/>
+  <rect x="420" y="366" width="170" height="32" rx="7" fill="#d9480f"/>
+  </g>
+  <text x="505" y="388" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">ROBOT</text>
+</svg>

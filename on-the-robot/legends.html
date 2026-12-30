@@ -59,9 +59,9 @@
 <li><a href="../getting-started/tiles.html">The tiles</a></li>
 <li><a href="../getting-started/layout.html">Plan your panel</a></li>
 <li><a href="../getting-started/opengrid-board.html">The openGrid board</a></li>
-<li><a href="../getting-started/cases.html">Printing the cases</a></li>
+<li class="sub"><a href="../getting-started/cases.html">Printing the cases</a></li>
+<li class="sub"><a href="../getting-started/back-plate.html">Back plate for the leads</a></li>
 <li><a href="../getting-started/lowpro-cases.html">Low-profile cases</a></li>
-<li><a href="../getting-started/back-plate.html">Back plate for the leads</a></li>
 <li><a href="../getting-started/wiring.html">Plugging it together</a></li>
 <li><a href="../getting-started/first-run.html">First run</a></li>
 <li><a href="../getting-started/firmware.html">Updating the firmware</a></li>
@@ -72,6 +72,7 @@
 <li><a href="../configuring/binding.html">Binding buttons</a></li>
 <li><a href="../configuring/leds.html">LED colours</a></li>
 <li><a href="../configuring/encoders.html">Rotary encoders</a></li>
+<li><a href="../configuring/sliders.html">Sliders</a></li>
 <li><a href="../configuring/screen-keys.html">Display tiles and legends</a></li>
 <li><a href="../configuring/counters.html">Counters</a></li>
 <li><a href="../configuring/usb-modes.html">USB modes</a></li>
@@ -113,6 +114,7 @@
 <p>Load the legends before the match; switch them during it with one call.</p>
 <h2 id="the-number-is-a-legend-code-not-a-key">The number is a legend code, not a key<a class="headerlink" href="#the-number-is-a-legend-code-not-a-key" title="Permanent link">#</a></h2>
 <p><code>showLegend(3)</code> does not mean &ldquo;key 3&rdquo;. It means &ldquo;whatever scene the config app has made for code 3&rdquo; — see <a href="../configuring/screen-keys.html#scenes-switching-the-panel-from-the-robot">Scenes</a>.</p>
+<p><img src="../images/app-scene-codes.png" alt="Three scenes in the config app: Intake is code 1, Score is code 2 and Climb is code 3"></p>
 <p>Name the codes in your OpMode for what they mean:</p>
 <div class="highlight"><pre><span></span><code><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">LEGEND_INTAKE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">LEGEND_SCORE</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
@@ -206,6 +208,7 @@
 </div>
 <h2 id="changing-a-keys-colour-the-same-way">Changing a key&rsquo;s colour the same way<a class="headerlink" href="#changing-a-keys-colour-the-same-way" title="Permanent link">#</a></h2>
 <p>A code can also recolour keys. In the config app&rsquo;s scene for that code, click a key on an RGB tile under <strong>Key colours in this scene</strong> and pick a colour and an effect. When the robot sends that code, the key takes that colour. The same scene can put a picture or words on the displays, so one <code>showLegend()</code> call changes both: a key can turn red and read CLIMB at the same moment.</p>
+<p><img src="../images/app-scene-keys.png" alt="Key colours in the Climb scene: one key picked and set to red, with Usual, Unchanged and Off beside the colours, and the OpMode line below" width="340"></p>
 <p>This works on a key that is not bound to any button, too. Such a key&rsquo;s colour belongs to the key itself rather than to a button, which is how you make an indicator light the robot controls. See <a href="../configuring/leds.html#a-key-with-no-button-as-an-indicator-light">A key with no button as an indicator light</a>.</p>
 <p>Three choices are not colours. <strong>Off</strong> turns the key&rsquo;s LED off. <strong>Usual</strong> puts the key back on its colour in your saved configuration. <strong>Unchanged</strong> leaves the key out of the scene, so the code does not touch it.</p>
 <p>A code changes only the keys it names: a key keeps the colour an earlier scene gave it until another scene names it. A code followed by another within 50 ms may never arrive, so don&rsquo;t rely on it. If code 5 means &ldquo;back to normal&rdquo;, set every key your other scenes recolour to <strong>Usual</strong> in scene 5.</p>

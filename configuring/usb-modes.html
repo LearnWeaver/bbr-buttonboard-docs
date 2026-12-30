@@ -59,9 +59,9 @@
 <li><a href="../getting-started/tiles.html">The tiles</a></li>
 <li><a href="../getting-started/layout.html">Plan your panel</a></li>
 <li><a href="../getting-started/opengrid-board.html">The openGrid board</a></li>
-<li><a href="../getting-started/cases.html">Printing the cases</a></li>
+<li class="sub"><a href="../getting-started/cases.html">Printing the cases</a></li>
+<li class="sub"><a href="../getting-started/back-plate.html">Back plate for the leads</a></li>
 <li><a href="../getting-started/lowpro-cases.html">Low-profile cases</a></li>
-<li><a href="../getting-started/back-plate.html">Back plate for the leads</a></li>
 <li><a href="../getting-started/wiring.html">Plugging it together</a></li>
 <li><a href="../getting-started/first-run.html">First run</a></li>
 <li><a href="../getting-started/firmware.html">Updating the firmware</a></li>
@@ -72,6 +72,7 @@
 <li><a href="../configuring/binding.html">Binding buttons</a></li>
 <li><a href="../configuring/leds.html">LED colours</a></li>
 <li><a href="../configuring/encoders.html">Rotary encoders</a></li>
+<li><a href="../configuring/sliders.html">Sliders</a></li>
 <li><a href="../configuring/screen-keys.html">Display tiles and legends</a></li>
 <li><a href="../configuring/counters.html">Counters</a></li>
 <li><a href="../configuring/usb-modes.html" class="active">USB modes</a></li>
@@ -147,6 +148,7 @@
 </tr>
 </tbody>
 </table>
+<p><img src="../images/app-choose.png" alt="Choose a setup: Media pad, Robot gamepad, Sim rig, Joystick and MIDI controller"></p>
 <p><code>desk</code>, <code>midi</code> and <code>sim</code> are <strong>not for competition use</strong>. Neither Driver Station reads them as a controller.</p>
 <div class="hint hint-info">
 <p><code>desk</code>, <code>midi</code> and <code>sim</code> need main module firmware <strong>0.4.0</strong> or newer. An older board refuses them; update it on the <strong>Firmware</strong> page first. See <a href="../getting-started/firmware.html">Updating the firmware</a>.</p>
@@ -157,11 +159,33 @@
 <li>Go to <strong>4 Save</strong> and press <strong>Save to the board</strong>.</li>
 <li>When it says <em>Now unplug it and plug it back in</em>, do, then press <strong>I have plugged it back in</strong>.</li>
 </ol>
+<p>The Save step says what the board is now and what it will become:</p>
+<p><img src="../images/app-switch.png" alt="Ready to save your media pad: the board is an FRC joystick now and becomes a keyboard and mouse once it is unplugged and plugged back in" width="560"></p>
+<p>Then it asks you to replug:</p>
+<p><img src="../images/app-replug.png" alt="Saved on the board. Now unplug it and plug it back in"></p>
 <p>The board only changes what it is when it is plugged in. Until then the keys keep doing what they did before.</p>
 <p>No drivers are needed in any mode, on Windows, macOS, Linux or ChromeOS. Each mode is a separate device to the computer, so the first time a board appears in a mode, the computer sets it up as new.</p>
 <h2 id="what-carries-over">What carries over<a class="headerlink" href="#what-carries-over" title="Permanent link">#</a></h2>
 <p>Each mode keeps its own settings in the same saved configuration, so switching back and forth loses nothing. A key can be button 5 in <code>frc</code>, Ctrl+Shift+M in <code>desk</code> and note 60 in <code>midi</code> all at once. Only the setting for the current mode is used.</p>
-<p>Each setup&rsquo;s page shows only its own mode&rsquo;s settings.</p>
+<p>Each setup&rsquo;s page shows only its own mode&rsquo;s settings. Here is the same key in three of them:</p>
+<table>
+<thead>
+<tr>
+<th><code>frc</code>: a button number</th>
+<th><code>desk</code>: a shortcut</th>
+<th><code>midi</code>: a note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Key 5 as Button 5" src="../images/app-key-frc.png" /></td>
+<td><img alt="Key 5 as the shortcut Ctrl+V" src="../images/app-key-desk.png" /></td>
+<td><img alt="Key 5 as note E2" src="../images/app-key-midi.png" /></td>
+</tr>
+</tbody>
+</table>
+<p>In <code>xinput</code> a key is a button on an Xbox pad, which you pick on a drawing of one:</p>
+<p><img src="../images/app-ftc.png" alt="Your driver panel for FTC: key 1 is A, picked on a drawn Xbox pad"></p>
 <h2 id="the-config-app-in-each-mode">The config app in each mode<a class="headerlink" href="#the-config-app-in-each-mode" title="Permanent link">#</a></h2>
 <p><code>frc</code>, <code>desk</code>, <code>midi</code> and <code>sim</code> all keep the config channel, so the app connects to the board as usual.</p>
 <p><code>xinput</code> has no config channel. To change anything on a board in <code>xinput</code>, hold the <strong>CFG</strong> button on the main module while plugging it in. That starts it in a mode the app can reach, whatever is stored.</p>

@@ -59,9 +59,9 @@
 <li><a href="../getting-started/tiles.html">The tiles</a></li>
 <li><a href="../getting-started/layout.html">Plan your panel</a></li>
 <li><a href="../getting-started/opengrid-board.html">The openGrid board</a></li>
-<li><a href="../getting-started/cases.html">Printing the cases</a></li>
+<li class="sub"><a href="../getting-started/cases.html">Printing the cases</a></li>
+<li class="sub"><a href="../getting-started/back-plate.html">Back plate for the leads</a></li>
 <li><a href="../getting-started/lowpro-cases.html">Low-profile cases</a></li>
-<li><a href="../getting-started/back-plate.html">Back plate for the leads</a></li>
 <li><a href="../getting-started/wiring.html">Plugging it together</a></li>
 <li><a href="../getting-started/first-run.html">First run</a></li>
 <li><a href="../getting-started/firmware.html">Updating the firmware</a></li>
@@ -72,6 +72,7 @@
 <li><a href="../configuring/binding.html">Binding buttons</a></li>
 <li><a href="../configuring/leds.html">LED colours</a></li>
 <li><a href="../configuring/encoders.html" class="active">Rotary encoders</a></li>
+<li><a href="../configuring/sliders.html">Sliders</a></li>
 <li><a href="../configuring/screen-keys.html">Display tiles and legends</a></li>
 <li><a href="../configuring/counters.html">Counters</a></li>
 <li><a href="../configuring/usb-modes.html">USB modes</a></li>
@@ -126,16 +127,8 @@
 <p>The push switch on the encoder is an ordinary key. Bind it like any other key to a logical button number.</p>
 <h2 id="zeroing">Zeroing<a class="headerlink" href="#zeroing" title="Permanent link">#</a></h2>
 <p>The board can zero any axis, or all of them, on command — at the start of a match, or when the mechanism it drives is homed. In the config app, <strong>Back to the middle</strong> zeroes the knob you have selected.</p>
-<h2 id="sliders">Sliders<a class="headerlink" href="#sliders" title="Permanent link">#</a></h2>
-<p>A <code>slider1</code> tile reports its <strong>position</strong>, so unlike an encoder it is right from the moment the robot connects, with nothing to zero. Click it under <strong>Robot gamepad</strong> and choose:</p>
-<ul>
-<li><strong>FRC:</strong> <strong>Axis 1</strong> to <strong>4</strong>. <code>getRawAxis</code> reads −1.0 at one end and 1.0 at the other. Unplugged, it reads 0, the middle.</li>
-<li><strong>FTC:</strong> the <strong>left</strong> or <strong>right trigger</strong>, 0.0 to 1.0. That trigger stops working as a button. Unplugged, it reads 0.</li>
-</ul>
-<p>Because the position is live straight away, use a slider for a position or a limit, such as arm height or top speed. Do not drive a motor straight from it.</p>
-<p>An axis or trigger has one owner: one already used by a knob, a stick or a counter is greyed out. <strong>Swap the ends</strong> turns the slider round.</p>
     </article>
-    <nav class="pager-row"><a class="pager prev" href="../configuring/leds.html"><span class="pager-label">Previous</span><span class="pager-title">LED colours</span></a><a class="pager next" href="../configuring/screen-keys.html"><span class="pager-label">Next</span><span class="pager-title">Display tiles and legends</span></a></nav>
+    <nav class="pager-row"><a class="pager prev" href="../configuring/leds.html"><span class="pager-label">Previous</span><span class="pager-title">LED colours</span></a><a class="pager next" href="../configuring/sliders.html"><span class="pager-label">Next</span><span class="pager-title">Sliders</span></a></nav>
     <footer class="page-footer">
       <a href="https://github.com/LearnWeaver/BBRControlBoard/edit/main/docs/gitbook/configuring/encoders.md" rel="noopener">Edit this page on GitHub</a>
     </footer>
@@ -149,8 +142,6 @@
 <li><a href="#the-shaft-push">The shaft push</a>
 </li>
 <li><a href="#zeroing">Zeroing</a>
-</li>
-<li><a href="#sliders">Sliders</a>
 </li>
 </ul>
   </aside>

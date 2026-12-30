@@ -59,9 +59,9 @@
 <li><a href="../getting-started/tiles.html">The tiles</a></li>
 <li><a href="../getting-started/layout.html">Plan your panel</a></li>
 <li><a href="../getting-started/opengrid-board.html">The openGrid board</a></li>
-<li><a href="../getting-started/cases.html">Printing the cases</a></li>
+<li class="sub"><a href="../getting-started/cases.html">Printing the cases</a></li>
+<li class="sub"><a href="../getting-started/back-plate.html">Back plate for the leads</a></li>
 <li><a href="../getting-started/lowpro-cases.html">Low-profile cases</a></li>
-<li><a href="../getting-started/back-plate.html">Back plate for the leads</a></li>
 <li><a href="../getting-started/wiring.html">Plugging it together</a></li>
 <li><a href="../getting-started/first-run.html">First run</a></li>
 <li><a href="../getting-started/firmware.html">Updating the firmware</a></li>
@@ -72,6 +72,7 @@
 <li><a href="../configuring/binding.html">Binding buttons</a></li>
 <li><a href="../configuring/leds.html">LED colours</a></li>
 <li><a href="../configuring/encoders.html">Rotary encoders</a></li>
+<li><a href="../configuring/sliders.html">Sliders</a></li>
 <li><a href="../configuring/screen-keys.html">Display tiles and legends</a></li>
 <li><a href="../configuring/counters.html">Counters</a></li>
 <li><a href="../configuring/usb-modes.html">USB modes</a></li>
@@ -108,6 +109,7 @@
 <p><strong>Chrome or Edge, on a desktop.</strong> The app uses Web Serial, which Firefox, Safari and mobile browsers do not support.</p>
 </div>
 <p>Press <strong>Connect the board</strong> and pick the board from the browser&rsquo;s port list. The first time, the board has to be selected by hand.</p>
+<p><img src="../images/app-connect.png" alt="The first page: Set up your Button Board, with the Connect the board button"></p>
 <h2 id="four-steps">Four steps<a class="headerlink" href="#four-steps" title="Permanent link">#</a></h2>
 <p>The app starts from what you are building, not from the board&rsquo;s settings. The steps along the top take you through it.</p>
 <h3 id="1-choose-a-setup">1. Choose a setup<a class="headerlink" href="#1-choose-a-setup" title="Permanent link">#</a></h3>
@@ -148,28 +150,52 @@
 </tr>
 </tbody>
 </table>
+<p><img src="../images/app-choose.png" alt="Choose a setup: five cards, with Robot gamepad picked and FTC or FRC to choose on the right"></p>
 <p>The setup decides the board&rsquo;s <a href="usb-modes.html">USB mode</a>, and the app shows only the options that matter for it.</p>
 <h3 id="2-make-it-yours">2. Make it yours<a class="headerlink" href="#2-make-it-yours" title="Permanent link">#</a></h3>
 <p>The panel drawn as it is plugged together. Click a key or a knob, or press a key on the board, and set what it does on the right. Changes work straight away, so you can try them as you go.</p>
+<p><img src="../images/app-make.png" alt="Your driver panel for FRC: the tiles drawn as they are plugged in, key 1 picked, and its button number, light and effects on the right"></p>
 <p>On RGB tiles the same panel sets each key&rsquo;s <strong>Key light</strong>. See <a href="leds.html">LED colours</a>.</p>
+<p>Each setup has its own version of this page:</p>
+<p><strong>Media pad</strong>: each key is a media key, a shortcut or a mouse action.</p>
+<p><img src="../images/app-media.png" alt="Make your media pad: key 4 set to the shortcut Ctrl+C, with the other keys on media keys and shortcuts"></p>
+<p><strong>Sim rig</strong>: the keys are numbered already; make some into toggles or a hat switch.</p>
+<p><img src="../images/app-sim.png" alt="Your rig is already numbered: a list of every key with its button number, a hat menu and a toggle switch"></p>
+<p><strong>Joystick</strong>: calibrate the stick and set its dead zone.</p>
+<p><img src="../images/app-joystick.png" alt="Your joystick: a live drawing of the stick, with calibration and dead zone on the right"></p>
+<p><strong>MIDI controller</strong>: each key is a note, a controller or a program change.</p>
+<p><img src="../images/app-midi.png" alt="Make your MIDI controller: key 1 plays note C2 on channel 1"></p>
 <p>A big panel has two quicker ways to give keys their buttons: <strong>Whole panel at once</strong> to number or clear many keys together, and <strong>Teach by pressing</strong>, which lights each unset key in turn for you to press.</p>
+<p><img src="../images/app-whole.png" alt="Whole panel at once: all nine keys of one tile selected, with Number them in order on the right"></p>
+<p><img src="../images/app-teach.png" alt="Teach by pressing: the next key without a button is named, for you to press on the panel"></p>
 <h3 id="3-extras">3. Extras<a class="headerlink" href="#3-extras" title="Permanent link">#</a></h3>
-<p>Optional, and the same for every setup:</p>
-<ul>
-<li><strong>Pictures</strong> — the pictures stored on a <code>disp2</code> or a <code>screenkey1</code>. See <a href="screen-keys.html">Display tiles and legends</a>.</li>
-<li><strong>Keep score</strong> — tallies the board keeps itself: keys add to them, displays show them, and the robot can reset them.</li>
-<li><strong>Scenes</strong> — how the whole panel looks for each thing the robot is doing, switched by one line of robot code. See <a href="../on-the-robot/legends.html">Changing legends in a match</a>.</li>
-</ul>
+<p>Three optional pages:</p>
+<h4 id="pictures">Pictures<a class="headerlink" href="#pictures" title="Permanent link">#</a></h4>
+<p>The pictures stored on a <code>disp2</code> or a <code>screenkey1</code>. See <a href="screen-keys.html">Display tiles and legends</a>.</p>
+<p><img src="../images/app-pictures.png" alt="Pictures on your display: 32 slots, four of them filled, and the SHOOT picture in slot 1 open on the right"></p>
+<h4 id="keep-score">Keep score<a class="headerlink" href="#keep-score" title="Permanent link">#</a></h4>
+<p>Tallies the board keeps itself: keys add to them, displays show them, and the robot can reset them. See <a href="counters.html">Counters</a>.</p>
+<p><img src="../images/app-score.png" alt="Keep score: a counter called score, the key that adds one to it, and the display showing SCORE 0"></p>
+<h4 id="scenes">Scenes<a class="headerlink" href="#scenes" title="Permanent link">#</a></h4>
+<p>How the whole panel looks for each thing the robot is doing, switched by one line of robot code. See <a href="../on-the-robot/legends.html">Changing legends in a match</a>.</p>
+<p><img src="../images/app-scenes.png" alt="Scenes: a scene called Shooting that shows the SHOOT picture on the display"></p>
 <h3 id="4-save">4. Save<a class="headerlink" href="#4-save" title="Permanent link">#</a></h3>
 <p>The Save step lists what will be written to the board, then writes it. If the setup changes the USB mode, it asks you to unplug the board and plug it back in: the board only changes what it is when it is plugged in.</p>
+<p><img src="../images/app-save.png" alt="Ready to save: a list of every key and the button it presses"></p>
 <h2 id="your-board">Your board<a class="headerlink" href="#your-board" title="Permanent link">#</a></h2>
 <p><strong>Your board</strong>, at the top right, is for the board itself, whatever it is set up as:</p>
+<p><img src="../images/app-board.png" alt="Your board: every tile with its name, address and firmware, and the main module on the right"></p>
 <ul>
 <li>Every tile: its name (click it to rename), kind, address, firmware and whether it is online. A tile that is not plugged in shows as <strong>Not plugged in</strong>, and <strong>Forget this tile</strong> clears it if it is not coming back.</li>
 <li>Per tile: <strong>Debounce</strong>, the <strong>Green light blinks</strong> status light, <strong>Upside down</strong> for a display fitted that way, and a sounder&rsquo;s volume or a gauge&rsquo;s brightness.</li>
 <li><strong>Find tiles again</strong>, the LED <strong>Power budget</strong>, <strong>Flash the main module&rsquo;s light on every press</strong>, and the whole setup as a file (<strong>Download it</strong>, <strong>Load one…</strong>), for a spare board or a backup.</li>
 </ul>
-<p>From there, <strong>Check your board</strong> tests the hardware: press every key and watch each one tick off, read each cable&rsquo;s error counts, make the board press its own buttons for the Driver Station, and read the messages between the page and the board. <strong>Firmware</strong> updates the tiles and the main module. See <a href="../getting-started/firmware.html">Updating the firmware</a>.</p>
+<h3 id="check-your-board">Check your board<a class="headerlink" href="#check-your-board" title="Permanent link">#</a></h3>
+<p>Tests the hardware: press every key and watch each one tick off, read each cable&rsquo;s error counts, make the board press its own buttons for the Driver Station, and read the messages between the page and the board.</p>
+<p><img src="../images/app-check.png" alt="Check your board: every key drawn, with a count of how many have been pressed, and the button test on the right"></p>
+<h3 id="firmware">Firmware<a class="headerlink" href="#firmware" title="Permanent link">#</a></h3>
+<p>Updates the tiles and the main module. See <a href="../getting-started/firmware.html">Updating the firmware</a>.</p>
+<p><img src="../images/app-firmware.png" alt="Firmware: every tile up to date, and the steps for updating the main module"></p>
 <h2 id="saved-versus-not-saved">Saved versus not saved<a class="headerlink" href="#saved-versus-not-saved" title="Permanent link">#</a></h2>
 <p>Changes take effect <strong>immediately</strong>, so a key works on the next press, but they live in RAM until you save. The header shows <em>Trying it live · not saved</em> until you do.</p>
 <p>A power cycle discards unsaved changes and returns the board to its last saved configuration.</p>
@@ -195,6 +221,10 @@
 </ul>
 </li>
 <li><a href="#your-board">Your board</a>
+<ul class="toc-sub">
+<li><a href="#check-your-board">Check your board</a></li>
+<li><a href="#firmware">Firmware</a></li>
+</ul>
 </li>
 <li><a href="#saved-versus-not-saved">Saved versus not saved</a>
 </li>

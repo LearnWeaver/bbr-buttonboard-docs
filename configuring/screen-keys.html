@@ -59,9 +59,9 @@
 <li><a href="../getting-started/tiles.html">The tiles</a></li>
 <li><a href="../getting-started/layout.html">Plan your panel</a></li>
 <li><a href="../getting-started/opengrid-board.html">The openGrid board</a></li>
-<li><a href="../getting-started/cases.html">Printing the cases</a></li>
+<li class="sub"><a href="../getting-started/cases.html">Printing the cases</a></li>
+<li class="sub"><a href="../getting-started/back-plate.html">Back plate for the leads</a></li>
 <li><a href="../getting-started/lowpro-cases.html">Low-profile cases</a></li>
-<li><a href="../getting-started/back-plate.html">Back plate for the leads</a></li>
 <li><a href="../getting-started/wiring.html">Plugging it together</a></li>
 <li><a href="../getting-started/first-run.html">First run</a></li>
 <li><a href="../getting-started/firmware.html">Updating the firmware</a></li>
@@ -72,6 +72,7 @@
 <li><a href="../configuring/binding.html">Binding buttons</a></li>
 <li><a href="../configuring/leds.html">LED colours</a></li>
 <li><a href="../configuring/encoders.html">Rotary encoders</a></li>
+<li><a href="../configuring/sliders.html">Sliders</a></li>
 <li><a href="../configuring/screen-keys.html" class="active">Display tiles and legends</a></li>
 <li><a href="../configuring/counters.html">Counters</a></li>
 <li><a href="../configuring/usb-modes.html">USB modes</a></li>
@@ -144,6 +145,7 @@
 <p><code>disp1</code> shows readouts: match time, a mechanism state, a message from the robot. <code>disp2</code> shows the same in colour, plus full-colour pictures: a mode, a target, a status image. <code>screenkey1</code> is one key whose cap is the screen.</p>
 <p>All three are ordinary tiles: they go anywhere on the chain and are addressed like any other.</p>
 <p><strong>Fitted upside down?</strong> On <strong>Your board</strong>, choose <strong>Upside down</strong> on the tile&rsquo;s row, then save. Everything on the screen turns half round. Text is redrawn at once; a picture on the screen has to be shown again. It needs tile firmware 0.4.1 or newer.</p>
+<p><img src="../images/app-upside-down.png" alt="A display tile on Your board, with Upside down chosen" width="560"></p>
 <h2 id="showing-text-and-pictures">Showing text and pictures<a class="headerlink" href="#showing-text-and-pictures" title="Permanent link">#</a></h2>
 <p>A display tile shows <strong>text</strong> in a grid of characters, drawn in the tile&rsquo;s own font.</p>
 <p>There are two ways to show a <strong>picture</strong>:</p>
@@ -183,12 +185,14 @@
 <p><code>screenkey1</code> and <code>disp2</code> each store up to 32 pictures. Each numbered place is a <strong>slot</strong>.</p>
 <h2 id="loading-a-picture-into-a-slot">Loading a picture into a slot<a class="headerlink" href="#loading-a-picture-into-a-slot" title="Permanent link">#</a></h2>
 <p>In the config app, go to <strong>3 Extras → Pictures</strong>. Every <code>screenkey1</code> and <code>disp2</code> is listed with its slots, checked as the page opens: each slot is empty or shows its picture.</p>
+<p><img src="../images/app-pictures.png" alt="Pictures on your display: 32 slots, four of them filled"></p>
 <ol>
 <li>Click a slot, then <strong>Add a picture to slot <em>n</em></strong>.</li>
 <li>Choose <strong>From a file</strong>, or <strong>Make one from words</strong> for a legend that is just text.</li>
 <li>Choose <strong>Fit, with bars</strong> or <strong>Stretch to fill</strong>, and, on a colour panel, <strong>Full colour</strong> or <strong>Two colours</strong>. Two colours is smaller and faster to load. The app shows what the tile will actually draw, re-sized and encoded for that panel, not the file you picked.</li>
 <li>Press <strong>Store in slot <em>n</em></strong>.</li>
 </ol>
+<p><img src="../images/app-picture-new.png" alt="Making a picture from words: AMP in white on orange, with a preview of what the tile will draw"></p>
 <p>The slot is erased when the transfer starts and holds a picture again only once the whole transfer has arrived and its checksum matches. An interrupted store leaves the slot <strong>empty</strong>, never half-drawn. If it fails, the app says so; store it again.</p>
 <p>Pictures are kept on the tile as soon as they arrive, so they need no Save, and they stay through power cycles.</p>
 <h2 id="using-stored-pictures">Using stored pictures<a class="headerlink" href="#using-stored-pictures" title="Permanent link">#</a></h2>
@@ -208,6 +212,10 @@
 <li><strong>A picture</strong> — one of the tile&rsquo;s stored slots. One picture a scene.</li>
 <li><strong>Words</strong> — a message, written line by line, with a colour and double height per line on a colour panel. Lines left empty are blank when the scene shows. The message is kept by the main module, so it works on a <code>disp1</code>, which cannot store pictures.</li>
 </ul>
+<p>A scene showing a stored picture:</p>
+<p><img src="../images/app-scenes.png" alt="A scene called Shooting with A picture chosen, showing the SHOOT picture"></p>
+<p>The same scene written as words:</p>
+<p><img src="../images/app-scene-words.png" alt="A scene called Shooting with Words chosen: SHOOTING, Speed 4200 and Hood 32 deg on the display"></p>
 <p>A scene can also colour any key on an RGB tile: click the key under <strong>Key colours in this scene</strong> and pick a colour, <strong>Usual</strong> to put it back on its colour in your setup, or <strong>Unchanged</strong> to leave it out of the scene. See <a href="../on-the-robot/legends.html#changing-a-keys-colour-the-same-way">Changing a key&rsquo;s colour the same way</a>.</p>
 <p>Give the scene a <strong>Name</strong>: it is for you, kept in this browser, and it names the constant in the robot code. <strong>Show it on the panel now</strong> shows the scene on the real panel, as the robot would; <strong>Back to normal</strong> ends it. <em>In the OpMode</em>, under the editor, has the lines to put in robot code.</p>
 <p>There are fifteen codes, 1 to 15, shared by every tile on the board, so up to fifteen scenes. <strong>Zero is never a scene</strong>: it stops a rumble and leaves every screen unchanged. A code that is not a scene does nothing, and so does a picture whose tile is unplugged or whose slot is empty. No error is shown.</p>
@@ -223,7 +231,7 @@ bbctl<span class="w"> </span>--rumble-bind<span class="w"> </span><span class="m
 <h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">#</a></h2>
 <p>Once the pictures are stored and the scenes are made, the robot can switch between them mid-match — see <a href="../on-the-robot/legends.html">Changing legends in a match</a>.</p>
     </article>
-    <nav class="pager-row"><a class="pager prev" href="../configuring/encoders.html"><span class="pager-label">Previous</span><span class="pager-title">Rotary encoders</span></a><a class="pager next" href="../configuring/counters.html"><span class="pager-label">Next</span><span class="pager-title">Counters</span></a></nav>
+    <nav class="pager-row"><a class="pager prev" href="../configuring/sliders.html"><span class="pager-label">Previous</span><span class="pager-title">Sliders</span></a><a class="pager next" href="../configuring/counters.html"><span class="pager-label">Next</span><span class="pager-title">Counters</span></a></nav>
     <footer class="page-footer">
       <a href="https://github.com/LearnWeaver/BBRControlBoard/edit/main/docs/gitbook/configuring/screen-keys.md" rel="noopener">Edit this page on GitHub</a>
     </footer>

@@ -59,9 +59,9 @@
 <li><a href="../getting-started/tiles.html">The tiles</a></li>
 <li><a href="../getting-started/layout.html">Plan your panel</a></li>
 <li><a href="../getting-started/opengrid-board.html">The openGrid board</a></li>
-<li><a href="../getting-started/cases.html">Printing the cases</a></li>
+<li class="sub"><a href="../getting-started/cases.html">Printing the cases</a></li>
+<li class="sub"><a href="../getting-started/back-plate.html">Back plate for the leads</a></li>
 <li><a href="../getting-started/lowpro-cases.html">Low-profile cases</a></li>
-<li><a href="../getting-started/back-plate.html">Back plate for the leads</a></li>
 <li><a href="../getting-started/wiring.html">Plugging it together</a></li>
 <li><a href="../getting-started/first-run.html">First run</a></li>
 <li><a href="../getting-started/firmware.html">Updating the firmware</a></li>
@@ -72,6 +72,7 @@
 <li><a href="../configuring/binding.html">Binding buttons</a></li>
 <li><a href="../configuring/leds.html">LED colours</a></li>
 <li><a href="../configuring/encoders.html">Rotary encoders</a></li>
+<li><a href="../configuring/sliders.html">Sliders</a></li>
 <li><a href="../configuring/screen-keys.html">Display tiles and legends</a></li>
 <li><a href="../configuring/counters.html">Counters</a></li>
 <li><a href="../configuring/usb-modes.html">USB modes</a></li>
@@ -393,7 +394,7 @@
 
 <p>Colours are the ones LEDs take: a name, <code>"#RRGGBB"</code> or an <code>(r, g, b)</code> triple. Shapes that leave the panel are cut at its edge. The tile does not remember the drawing: the canvas works out what to erase, and after a tile has been unplugged call <code>canvas.forget()</code>. <a href="drawing.html">Drawing on a display</a> explains it all, with three complete examples.</p>
 <div class="hint hint-info">
-<p>Drawing needs firmware 0.3.0 or newer on both the main module and the display tile. A tile that can draw reports <code>"draw": true</code> in <code>board.tiles()</code>. With no board, <code>MockBoard()</code> draws too: <code>board.state.panel(6).save("out.png")</code> writes what the panel would show.</p>
+<p>A tile that can draw reports <code>"draw": true</code> in <code>board.tiles()</code>. With no board, <code>MockBoard()</code> draws too: <code>board.state.panel(6).save("out.png")</code> writes what the panel would show.</p>
 </div>
 <div class="hint hint-warning">
 <p>Display tiles differ in size: <code>disp1</code> is <strong>21 columns × 4 rows</strong>, <code>disp2</code> <strong>13 × 8</strong> and <code>screenkey1</code> <strong>10 × 8</strong>. Take the geometry from <code>screen.cols</code> / <code>screen.rows</code>, which come from the tile&rsquo;s own descriptor, rather than hard-coding it. <code>MockBoard()</code> includes display tiles to develop against; <code>MockBoard(display=False)</code> behaves like firmware without display support, which answers <code>unknown</code>.</p>

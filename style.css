@@ -209,6 +209,7 @@ a:hover { text-decoration: underline; }
   display: block; padding: .32rem .6rem; border-radius: 7px;
   color: var(--text-muted); line-height: 1.45;
 }
+.nav-list .sub { margin-left: .85rem; padding-left: .35rem; border-left: 1px solid var(--border); }
 .nav-list a:hover { background: var(--bg-subtle); color: var(--text); text-decoration: none; }
 .nav-list a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 
