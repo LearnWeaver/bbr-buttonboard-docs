@@ -123,14 +123,7 @@
 <li><strong>A simple Python API for FRC.</strong> A short script on the Driver Station laptop reads robot state from NetworkTables and sets key colours and display text to match. See <a href="driver-station/install.html">the Driver Station app</a>.</li>
 </ul>
 <h2 id="how-it-fits-together">How it fits together<a class="headerlink" href="#how-it-fits-together" title="Permanent link">#</a></h2>
-<div class="highlight"><pre><span></span><code>Driver Station laptop
-        │  USB-C
-   ┌────┴──────┐      RS-485, one cable per link
-   │   main    ├──── tile ──── tile ──── tile
-   │  module   │
-   └───────────┘
-</code></pre></div>
-
+<p><img alt="A Driver Station laptop connects over one USB-C cable to the main module. The main module connects to a tile of nine keys, the keys to a knob, and the knob to a display, with one cable from each board to the next. The laptop sees one game controller." src="images/how-it-fits.svg" /></p>
 <p>The main module polls every tile in turn, collects which keys are down, and sends one USB report. From the Driver Station&rsquo;s point of view there is a single game controller with 32 buttons on it.</p>
 <h2 id="start-here">Start here<a class="headerlink" href="#start-here" title="Permanent link">#</a></h2>
 <table>

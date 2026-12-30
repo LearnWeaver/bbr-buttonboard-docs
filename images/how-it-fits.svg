@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 390" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title>A laptop connects to the main module over USB-C; the main module connects to a chain of tiles, one cable from each board to the next</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fafbfd"/><stop offset="1" stop-color="#e9edf3"/></linearGradient>
+    <linearGradient id="case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c333d"/><stop offset="1" stop-color="#171b21"/></linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dee6"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f5"/><stop offset="1" stop-color="#98a2b0"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#101828" flood-opacity=".25"/></filter>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect width="1010" height="390" fill="url(#bg)"/>
+  <rect x="30" y="120" width="250" height="160" rx="11" fill="#2b313a" filter="url(#sh)"/>
+  <rect x="39" y="129" width="232" height="142" rx="4" fill="#0f1722"/>
+  <path d="M14 280h282l-7 12a6 6 0 0 1-5 3H26a6 6 0 0 1-5-3z" fill="#c3cad4"/>
+  <rect x="125" y="280" width="60" height="5" rx="2.5" fill="#9aa4b2"/>
+  <text x="155" y="157" font-size="18" font-weight="650" fill="#fff" text-anchor="middle">Button Board</text>
+  <circle cx="64" cy="182" r="7" fill="#334155"/>
+  <circle cx="90" cy="182" r="7" fill="#ff7a3d"/>
+  <circle cx="116" cy="182" r="7" fill="#334155"/>
+  <circle cx="142" cy="182" r="7" fill="#334155"/>
+  <circle cx="168" cy="182" r="7" fill="#334155"/>
+  <circle cx="194" cy="182" r="7" fill="#334155"/>
+  <circle cx="220" cy="182" r="7" fill="#334155"/>
+  <circle cx="246" cy="182" r="7" fill="#334155"/>
+  <circle cx="64" cy="204" r="7" fill="#334155"/>
+  <circle cx="90" cy="204" r="7" fill="#334155"/>
+  <circle cx="116" cy="204" r="7" fill="#3ddc84"/>
+  <circle cx="142" cy="204" r="7" fill="#334155"/>
+  <circle cx="168" cy="204" r="7" fill="#334155"/>
+  <circle cx="194" cy="204" r="7" fill="#334155"/>
+  <circle cx="220" cy="204" r="7" fill="#334155"/>
+  <circle cx="246" cy="204" r="7" fill="#334155"/>
+  <circle cx="64" cy="226" r="7" fill="#334155"/>
+  <circle cx="90" cy="226" r="7" fill="#334155"/>
+  <circle cx="116" cy="226" r="7" fill="#334155"/>
+  <circle cx="142" cy="226" r="7" fill="#334155"/>
+  <circle cx="168" cy="226" r="7" fill="#5b9dff"/>
+  <circle cx="194" cy="226" r="7" fill="#334155"/>
+  <circle cx="220" cy="226" r="7" fill="#334155"/>
+  <circle cx="246" cy="226" r="7" fill="#334155"/>
+  <circle cx="64" cy="248" r="7" fill="#334155"/>
+  <circle cx="90" cy="248" r="7" fill="#334155"/>
+  <circle cx="116" cy="248" r="7" fill="#334155"/>
+  <circle cx="142" cy="248" r="7" fill="#334155"/>
+  <circle cx="168" cy="248" r="7" fill="#334155"/>
+  <circle cx="194" cy="248" r="7" fill="#334155"/>
+  <circle cx="220" cy="248" r="7" fill="#334155"/>
+  <circle cx="246" cy="248" r="7" fill="#334155"/>
+  <rect x="372" y="149" width="56" height="112" rx="9" fill="url(#case)" stroke="#0d1014" filter="url(#sh)"/>
+  <rect x="490" y="121" width="168" height="168" rx="9" fill="url(#case)" stroke="#0d1014" filter="url(#sh)"/>
+  <rect x="710" y="177" width="112" height="56" rx="9" fill="url(#case)" stroke="#0d1014" filter="url(#sh)"/>
+  <rect x="874" y="149" width="112" height="112" rx="9" fill="url(#case)" stroke="#0d1014" filter="url(#sh)"/>
+  <rect x="372" y="190" width="13" height="30" rx="2" fill="#0d1014"/>
+  <rect x="374" y="194" width="9" height="22" rx="1.5" fill="#efe9d6"/>
+  <rect x="415" y="190" width="13" height="30" rx="2" fill="#0d1014"/>
+  <rect x="417" y="194" width="9" height="22" rx="1.5" fill="#efe9d6"/>
+  <rect x="490" y="190" width="13" height="30" rx="2" fill="#0d1014"/>
+  <rect x="492" y="194" width="9" height="22" rx="1.5" fill="#efe9d6"/>
+  <rect x="645" y="190" width="13" height="30" rx="2" fill="#0d1014"/>
+  <rect x="647" y="194" width="9" height="22" rx="1.5" fill="#efe9d6"/>
+  <rect x="710" y="190" width="13" height="30" rx="2" fill="#0d1014"/>
+  <rect x="712" y="194" width="9" height="22" rx="1.5" fill="#efe9d6"/>
+  <rect x="809" y="190" width="13" height="30" rx="2" fill="#0d1014"/>
+  <rect x="811" y="194" width="9" height="22" rx="1.5" fill="#efe9d6"/>
+  <rect x="874" y="190" width="13" height="30" rx="2" fill="#0d1014"/>
+  <rect x="876" y="194" width="9" height="22" rx="1.5" fill="#efe9d6"/>
+  <rect x="973" y="190" width="13" height="30" rx="2" fill="#0d1014"/>
+  <rect x="975" y="194" width="9" height="22" rx="1.5" fill="#efe9d6"/>
+  <rect x="390" y="149" width="20" height="9" rx="2" fill="#aeb7c3"/>
+  <circle cx="400" cy="183" r="4" fill="#3ddc84"/>
+  <circle cx="400" cy="235" r="4.5" fill="#0d1014"/>
+  <path d="M292 287C345 287 322 112 352 104S400 112 400 143" fill="none" stroke="#d9480f" stroke-width="8" stroke-linecap="round"/>
+  <path d="M292 287C345 287 322 112 352 104S400 112 400 143" fill="none" stroke="#ff9a66" stroke-width="2" stroke-linecap="round" transform="translate(0 -1.5)"/>
+  <rect x="391" y="133" width="18" height="18" rx="3" fill="#3a424e"/>
+  <path d="M423 205C442 205 442.0 229 459.0 229S476 205 495 205" fill="none" stroke="#2f6feb" stroke-width="8" stroke-linecap="round"/>
+  <path d="M423 205C442 205 442.0 229 459.0 229S476 205 495 205" fill="none" stroke="#9dbdff" stroke-width="2" stroke-linecap="round" transform="translate(0 -1.5)"/>
+  <path d="M653 205C672 205 667.0 229 684.0 229S696 205 715 205" fill="none" stroke="#2f6feb" stroke-width="8" stroke-linecap="round"/>
+  <path d="M653 205C672 205 667.0 229 684.0 229S696 205 715 205" fill="none" stroke="#9dbdff" stroke-width="2" stroke-linecap="round" transform="translate(0 -1.5)"/>
+  <path d="M817 205C836 205 831.0 229 848.0 229S860 205 879 205" fill="none" stroke="#2f6feb" stroke-width="8" stroke-linecap="round"/>
+  <path d="M817 205C836 205 831.0 229 848.0 229S860 205 879 205" fill="none" stroke="#9dbdff" stroke-width="2" stroke-linecap="round" transform="translate(0 -1.5)"/>
+  <rect x="514" y="145" width="36" height="36" rx="6" fill="#b9c1cc"/>
+  <rect x="518" y="147" width="28" height="28" rx="5" fill="url(#cap)"/>
+  <rect x="554" y="143" width="40" height="40" rx="8" fill="#ff7a3d" filter="url(#glow)" opacity=".9"/>
+  <rect x="556" y="145" width="36" height="36" rx="6" fill="#ff7a3d"/>
+  <rect x="560" y="147" width="28" height="28" rx="5" fill="#ff7a3d" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+  <rect x="598" y="145" width="36" height="36" rx="6" fill="#b9c1cc"/>
+  <rect x="602" y="147" width="28" height="28" rx="5" fill="url(#cap)"/>
+  <rect x="514" y="187" width="36" height="36" rx="6" fill="#b9c1cc"/>
+  <rect x="518" y="189" width="28" height="28" rx="5" fill="url(#cap)"/>
+  <rect x="556" y="187" width="36" height="36" rx="6" fill="#b9c1cc"/>
+  <rect x="560" y="189" width="28" height="28" rx="5" fill="url(#cap)"/>
+  <rect x="596" y="185" width="40" height="40" rx="8" fill="#3ddc84" filter="url(#glow)" opacity=".9"/>
+  <rect x="598" y="187" width="36" height="36" rx="6" fill="#3ddc84"/>
+  <rect x="602" y="189" width="28" height="28" rx="5" fill="#3ddc84" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+  <rect x="512" y="227" width="40" height="40" rx="8" fill="#5b9dff" filter="url(#glow)" opacity=".9"/>
+  <rect x="514" y="229" width="36" height="36" rx="6" fill="#5b9dff"/>
+  <rect x="518" y="231" width="28" height="28" rx="5" fill="#5b9dff" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+  <rect x="556" y="229" width="36" height="36" rx="6" fill="#b9c1cc"/>
+  <rect x="560" y="231" width="28" height="28" rx="5" fill="url(#cap)"/>
+  <rect x="598" y="229" width="36" height="36" rx="6" fill="#b9c1cc"/>
+  <rect x="602" y="231" width="28" height="28" rx="5" fill="url(#cap)"/>
+  <circle cx="766" cy="205" r="25" fill="#0d1014"/><circle cx="766" cy="205" r="22" fill="url(#metal)"/><circle cx="766" cy="205" r="16" fill="#dfe4ea"/>
+  <path d="M766 205m7-7l6-6" stroke="#d9480f" stroke-width="4" stroke-linecap="round"/>
+  <rect x="890" y="167" width="80" height="76" rx="4" fill="#0b1530" stroke="#000"/>
+  <text x="930" y="190" font-size="15" font-weight="650" fill="#9dbdff" text-anchor="middle">ARM</text>
+  <text x="933" y="218" font-size="27" font-weight="700" fill="#fff" text-anchor="middle">42°</text>
+  <rect x="900" y="228" width="60" height="7" rx="3.5" fill="#24345c"/>
+  <rect x="900" y="228" width="38" height="7" rx="3.5" fill="#3ddc84"/>
+  <text x="362" y="82" font-size="19" font-weight="650" fill="#d9480f" text-anchor="middle">USB-C</text>
+  <text x="738" y="45" font-size="21" font-weight="650" fill="#23272f" text-anchor="middle">Tiles, in any order</text>
+  <text x="738" y="70" font-size="17" font-weight="600" fill="#2f6feb" text-anchor="middle">one cable from each board to the next</text>
+  <path d="M490 98v-8a5 5 0 0 1 5-5H981a5 5 0 0 1 5 5v8" fill="none" stroke="#aab3c0" stroke-width="2"/>
+  <text x="155" y="336" font-size="20" font-weight="650" fill="#23272f" text-anchor="middle">Driver Station laptop</text>
+  <text x="155" y="361" font-size="17" font-weight="400" fill="#5b6472" text-anchor="middle">sees one game controller</text>
+  <text x="400" y="336" font-size="20" font-weight="650" fill="#23272f" text-anchor="middle">Main module</text>
+  <text x="400" y="361" font-size="17" font-weight="400" fill="#5b6472" text-anchor="middle">reads every tile</text>
+  <text x="574" y="336" font-size="20" font-weight="650" fill="#23272f" text-anchor="middle">Keys</text>
+  <text x="574" y="361" font-size="17" font-weight="400" fill="#5b6472" text-anchor="middle">mx9rgb</text>
+  <text x="766" y="336" font-size="20" font-weight="650" fill="#23272f" text-anchor="middle">Knob</text>
+  <text x="766" y="361" font-size="17" font-weight="400" fill="#5b6472" text-anchor="middle">enc1</text>
+  <text x="930" y="336" font-size="20" font-weight="650" fill="#23272f" text-anchor="middle">Display</text>
+  <text x="930" y="361" font-size="17" font-weight="400" fill="#5b6472" text-anchor="middle">disp2</text>
+</svg>
