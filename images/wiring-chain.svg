@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 366" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title>The main module cabled to an mx4, the mx4 to an mx3rgb, and the mx3rgb to an enc1, with a spare connector for the next tile</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fafbfd"/><stop offset="1" stop-color="#e9edf3"/></linearGradient>
+    <linearGradient id="case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c333d"/><stop offset="1" stop-color="#171b21"/></linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dee6"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f5"/><stop offset="1" stop-color="#98a2b0"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#101828" flood-opacity=".25"/></filter>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect width="1010" height="366" fill="url(#bg)"/>
+  <rect x="56" y="149" width="56" height="112" rx="9" fill="url(#case)" stroke="#0d1014" filter="url(#sh)"/>
+  <rect x="184" y="149" width="168" height="112" rx="9" fill="url(#case)" stroke="#0d1014" filter="url(#sh)"/>
+  <rect x="424" y="177" width="168" height="56" rx="9" fill="url(#case)" stroke="#0d1014" filter="url(#sh)"/>
+  <rect x="664" y="177" width="112" height="56" rx="9" fill="url(#case)" stroke="#0d1014" filter="url(#sh)"/>
+  <rect x="56" y="190" width="13" height="30" rx="2" fill="#0d1014"/>
+  <rect x="58" y="194" width="9" height="22" rx="1.5" fill="#efe9d6"/>
+  <rect x="99" y="190" width="13" height="30" rx="2" fill="#0d1014"/>
+  <rect x="101" y="194" width="9" height="22" rx="1.5" fill="#efe9d6"/>
+  <rect x="184" y="169" width="13" height="30" rx="2" fill="#0d1014"/>
+  <rect x="186" y="173" width="9" height="22" rx="1.5" fill="#efe9d6"/>
+  <rect x="339" y="169" width="13" height="30" rx="2" fill="#0d1014"/>
+  <rect x="341" y="173" width="9" height="22" rx="1.5" fill="#efe9d6"/>
+  <rect x="424" y="190" width="13" height="30" rx="2" fill="#0d1014"/>
+  <rect x="426" y="194" width="9" height="22" rx="1.5" fill="#efe9d6"/>
+  <rect x="579" y="190" width="13" height="30" rx="2" fill="#0d1014"/>
+  <rect x="581" y="194" width="9" height="22" rx="1.5" fill="#efe9d6"/>
+  <rect x="664" y="190" width="13" height="30" rx="2" fill="#0d1014"/>
+  <rect x="666" y="194" width="9" height="22" rx="1.5" fill="#efe9d6"/>
+  <rect x="763" y="190" width="13" height="30" rx="2" fill="#0d1014"/>
+  <rect x="765" y="194" width="9" height="22" rx="1.5" fill="#efe9d6"/>
+  <rect x="74" y="149" width="20" height="9" rx="2" fill="#aeb7c3"/>
+  <circle cx="84" cy="183" r="4" fill="#3ddc84"/>
+  <circle cx="84" cy="235" r="4.5" fill="#0d1014"/>
+  <path d="M84 143C84 90 102 70 102 -10" fill="none" stroke="#d9480f" stroke-width="8" stroke-linecap="round"/>
+  <path d="M84 143C84 90 102 70 102 -10" fill="none" stroke="#ff9a66" stroke-width="2" stroke-linecap="round" transform="translate(0 -1.5)"/>
+  <rect x="75" y="133" width="18" height="18" rx="3" fill="#3a424e"/>
+  <text x="118" y="46" font-size="18" font-weight="650" fill="#d9480f" text-anchor="start">USB-C, to the laptop</text>
+  <path d="M107 205C126 205 131.0 229 148.0 229S170 184 189 184" fill="none" stroke="#2f6feb" stroke-width="8" stroke-linecap="round"/>
+  <path d="M107 205C126 205 131.0 229 148.0 229S170 184 189 184" fill="none" stroke="#9dbdff" stroke-width="2" stroke-linecap="round" transform="translate(0 -1.5)"/>
+  <path d="M347 184C366 184 371.0 229 388.0 229S410 205 429 205" fill="none" stroke="#2f6feb" stroke-width="8" stroke-linecap="round"/>
+  <path d="M347 184C366 184 371.0 229 388.0 229S410 205 429 205" fill="none" stroke="#9dbdff" stroke-width="2" stroke-linecap="round" transform="translate(0 -1.5)"/>
+  <path d="M587 205C606 205 611.0 229 628.0 229S650 205 669 205" fill="none" stroke="#2f6feb" stroke-width="8" stroke-linecap="round"/>
+  <path d="M587 205C606 205 611.0 229 628.0 229S650 205 669 205" fill="none" stroke="#9dbdff" stroke-width="2" stroke-linecap="round" transform="translate(0 -1.5)"/>
+  <rect x="250" y="163" width="36" height="36" rx="6" fill="#b9c1cc"/>
+  <rect x="254" y="165" width="28" height="28" rx="5" fill="url(#cap)"/>
+  <rect x="208" y="205" width="36" height="36" rx="6" fill="#b9c1cc"/>
+  <rect x="212" y="207" width="28" height="28" rx="5" fill="url(#cap)"/>
+  <rect x="250" y="205" width="36" height="36" rx="6" fill="#b9c1cc"/>
+  <rect x="254" y="207" width="28" height="28" rx="5" fill="url(#cap)"/>
+  <rect x="292" y="205" width="36" height="36" rx="6" fill="#b9c1cc"/>
+  <rect x="296" y="207" width="28" height="28" rx="5" fill="url(#cap)"/>
+  <rect x="446" y="185" width="40" height="40" rx="8" fill="#ff7a3d" filter="url(#glow)" opacity=".9"/>
+  <rect x="448" y="187" width="36" height="36" rx="6" fill="#ff7a3d"/>
+  <rect x="452" y="189" width="28" height="28" rx="5" fill="#ff7a3d" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+  <rect x="488" y="185" width="40" height="40" rx="8" fill="#3ddc84" filter="url(#glow)" opacity=".9"/>
+  <rect x="490" y="187" width="36" height="36" rx="6" fill="#3ddc84"/>
+  <rect x="494" y="189" width="28" height="28" rx="5" fill="#3ddc84" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+  <rect x="530" y="185" width="40" height="40" rx="8" fill="#5b9dff" filter="url(#glow)" opacity=".9"/>
+  <rect x="532" y="187" width="36" height="36" rx="6" fill="#5b9dff"/>
+  <rect x="536" y="189" width="28" height="28" rx="5" fill="#5b9dff" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+  <circle cx="720" cy="205" r="25" fill="#0d1014"/><circle cx="720" cy="205" r="22" fill="url(#metal)"/><circle cx="720" cy="205" r="16" fill="#dfe4ea"/>
+  <path d="M720 205m7-7l6-6" stroke="#d9480f" stroke-width="4" stroke-linecap="round"/>
+  <text x="508" y="92" font-size="18" font-weight="650" fill="#23272f" text-anchor="middle">Two connectors, both the same</text>
+  <path d="M431 173V113a5 5 0 0 1 5-5H580a5 5 0 0 1 5 5V173" fill="none" stroke="#aab3c0" stroke-width="2"/>
+  <path d="M776 205C795 205 795.0 229 812.0 229S834 205 848 205" fill="none" stroke="#2f6feb" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <rect x="848" y="177" width="112" height="56" rx="9" fill="#fff" fill-opacity=".6" stroke="#8b97a8" stroke-width="2" stroke-dasharray="7 6"/>
+  <path d="M904 194v22m-11-11h22" stroke="#8b97a8" stroke-width="4" stroke-linecap="round"/>
+  <text x="84" y="310" font-size="20" font-weight="650" fill="#23272f" text-anchor="middle">Main module</text>
+  <text x="84" y="335" font-size="17" font-weight="400" fill="#5b6472" text-anchor="middle">one per panel</text>
+  <text x="268" y="310" font-size="20" font-weight="650" fill="#23272f" text-anchor="middle">Four keys</text>
+  <text x="268" y="335" font-size="17" font-weight="400" fill="#5b6472" text-anchor="middle">mx4</text>
+  <text x="508" y="310" font-size="20" font-weight="650" fill="#23272f" text-anchor="middle">Three keys</text>
+  <text x="508" y="335" font-size="17" font-weight="400" fill="#5b6472" text-anchor="middle">mx3rgb</text>
+  <text x="720" y="310" font-size="20" font-weight="650" fill="#23272f" text-anchor="middle">Knob</text>
+  <text x="720" y="335" font-size="17" font-weight="400" fill="#5b6472" text-anchor="middle">enc1</text>
+  <text x="904" y="310" font-size="20" font-weight="650" fill="#23272f" text-anchor="middle">Next tile</text>
+  <text x="904" y="335" font-size="17" font-weight="400" fill="#5b6472" text-anchor="middle">up to 31</text>
+</svg>
