@@ -108,12 +108,42 @@
 <p>A <strong>logical button</strong> is what the Driver Station sees. There are 32 of them, numbered 1 to 32, and they exist whether or not any key presses them.</p>
 <p><strong>Binding</strong> connects the two. Until a key has a button, pressing it registers nowhere.</p>
 <p>Robot code refers to the button number, so it does not change when Button 7 moves to a different key, tile, or kind of tile.</p>
+<h3 id="button-numbers-in-wpilib-2027">Button numbers in WPILib 2027<a class="headerlink" href="#button-numbers-in-wpilib-2027" title="Permanent link">#</a></h3>
+<p>From 2027, WPILib counts joystick buttons from <strong>0</strong>. Before that it counted from 1. The board and the config app still say 1 to 32, so in 2027 robot code, <strong>use the button&rsquo;s number minus one</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>On the board</th>
+<th>WPILib 2027</th>
+<th>WPILib 2026 and before</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Button 1</td>
+<td><code>panel.button(0)</code></td>
+<td><code>panel.button(1)</code></td>
+</tr>
+<tr>
+<td>Button 7</td>
+<td><code>panel.button(6)</code></td>
+<td><code>panel.button(7)</code></td>
+</tr>
+<tr>
+<td>Button 32</td>
+<td><code>panel.button(31)</code></td>
+<td><code>panel.button(32)</code></td>
+</tr>
+</tbody>
+</table>
+<p>It is the same for <code>getRawButton</code>. Axes have always counted from 0, so <code>getRawAxis</code> does not change. FTC is not affected: an OpMode reads buttons by name, such as <code>gamepad1.a</code>.</p>
+<p>If you bring 2026 code to 2027, every button moves by one until you change its number.</p>
 <h2 id="giving-a-key-a-button">Giving a key a button<a class="headerlink" href="#giving-a-key-a-button" title="Permanent link">#</a></h2>
 <p>Choose <strong>Robot gamepad</strong>, then <strong>FRC</strong> or <strong>FTC</strong>. Click the key on the panel, or press it on the board, and pick its button on the right.</p>
 <p><strong>FRC</strong> shows the 32 numbers. The key&rsquo;s own button is blue; grey ones belong to other keys.</p>
 <p><img src="../images/binding-frc-number.png" alt="Key 1 on tile 1 is Button 1: the number grid with 1 picked, and the numbers other keys use in grey" width="340"></p>
 <p><strong>FTC</strong> shows an Xbox pad instead, and you click the button on it. An Xbox pad has 16 buttons a key can press, so FTC uses only those.</p>
-<p><strong>No button</strong> takes the key&rsquo;s button away. The panel marks every key with its button, and <strong>?</strong> where it has none. Under the panel, <em>In your robot code</em> shows the line that reads the button.</p>
+<p><strong>No button</strong> takes the key&rsquo;s button away. The panel marks every key with its button, and <strong>?</strong> where it has none. Under the panel, <em>In your robot code</em> shows the line that reads the button, for WPILib 2027 and for earlier years.</p>
 <h3 id="many-keys-at-once">Many keys at once<a class="headerlink" href="#many-keys-at-once" title="Permanent link">#</a></h3>
 <p>The bar above the panel counts the keys that have a button, and offers:</p>
 <ul>
@@ -168,6 +198,9 @@
     <p class="toc-title">On this page</p>
 <ul class="toc-list">
 <li><a href="#keys-and-buttons">Keys and buttons</a>
+<ul class="toc-sub">
+<li><a href="#button-numbers-in-wpilib-2027">Button numbers in WPILib 2027</a></li>
+</ul>
 </li>
 <li><a href="#giving-a-key-a-button">Giving a key a button</a>
 <ul class="toc-sub">

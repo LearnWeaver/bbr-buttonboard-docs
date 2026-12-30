@@ -152,6 +152,7 @@
 <h2 id="the-driver-station-sees-the-wrong-thing">The Driver Station sees the wrong thing<a class="headerlink" href="#the-driver-station-sees-the-wrong-thing" title="Permanent link">#</a></h2>
 <ul>
 <li><strong>FRC expects <code>frc</code>; FTC expects <code>xinput</code>.</strong> The setup decides it: <strong>Robot gamepad → FRC</strong> or <strong>→ FTC</strong>. <code>desk</code>, <code>midi</code> and <code>sim</code> are not for the Driver Station.</li>
+<li><strong>Every button in FRC robot code is one out:</strong> WPILib 2027 counts buttons from 0, so Button 7 is <code>getRawButton(6)</code>. See <a href="../configuring/binding.html#button-numbers-in-wpilib-2027">Button numbers in WPILib 2027</a>.</li>
 <li>A mode change only takes effect once saved and the board is replugged. Save, unplug and plug back in.</li>
 <li>Under FTC, bind the pad with Start+A or Start+B as usual. A key bound as a Start+A or Start+B combo does it in one press (see <a href="../configuring/binding.html">Binding buttons</a>).</li>
 </ul>
